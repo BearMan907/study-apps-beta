@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 160" width="210" height="160">
+  <rect width="210" height="160" fill="#f8fafc" rx="8"/>
+  <text x="105" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">Anterior Pelvic Tilt</text>
+  <!-- LEFT: Normal -->
+  <text x="50" y="30" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#10b981" font-weight="bold">Normal</text>
+  <!-- Normal pelvis: spine straight, neutral tilt -->
+  <!-- Spine -->
+  <path d="M50,38 Q48,60 50,80" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <!-- Pelvis block (neutral, slight angle) -->
+  <path d="M38,80 L62,80 L65,102 L35,102 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <!-- ASIS dot (front of pelvis) -->
+  <circle cx="62" cy="80" r="3" fill="#2563eb"/>
+  <text x="67" y="82" font-family="sans-serif" font-size="6" fill="#2563eb">ASIS</text>
+  <!-- PSIS dot (back of pelvis) -->
+  <circle cx="38" cy="80" r="3" fill="#10b981"/>
+  <text x="18" y="78" font-family="sans-serif" font-size="6" fill="#10b981">PSIS</text>
+  <!-- Level line -->
+  <line x1="35" y1="80" x2="65" y2="80" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="50" y="148" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#10b981">Level ✓</text>
+  <!-- Legs/femurs -->
+  <line x1="42" y1="102" x2="38" y2="135" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="58" y1="102" x2="62" y2="135" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Divider -->
+  <line x1="105" y1="25" x2="105" y2="145" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- RIGHT: Anterior Pelvic Tilt -->
+  <text x="158" y="30" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#ef4444" font-weight="bold">APT</text>
+  <!-- Spine with exaggerated lordosis -->
+  <path d="M158,38 Q145,52 150,78" stroke="#ef4444" stroke-width="2" fill="none"/>
+  <!-- Pelvis tilted forward (front dips, back rises) -->
+  <path d="M138,72 L165,85 L165,107 L132,95 Z" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+  <!-- ASIS lower (anterior rotation) -->
+  <circle cx="165" cy="85" r="3" fill="#ef4444"/>
+  <text x="168" y="87" font-family="sans-serif" font-size="6" fill="#ef4444">ASIS ↓</text>
+  <!-- PSIS higher -->
+  <circle cx="138" cy="72" r="3" fill="#f59e0b"/>
+  <text x="118" y="70" font-family="sans-serif" font-size="6" fill="#f59e0b">PSIS ↑</text>
+  <!-- Tilt line -->
+  <line x1="135" y1="72" x2="166" y2="86" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <!-- Angle arc -->
+  <path d="M148,79 A10,10 0 0,1 158,75" stroke="#ef4444" stroke-width="1" fill="none"/>
+  <text x="158" y="148" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#ef4444">Tilted Forward ✗</text>
+  <!-- Legs -->
+  <line x1="138" y1="97" x2="133" y2="132" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="160" y1="105" x2="165" y2="135" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Causes label -->
+  <text x="105" y="155" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">Tight hip flexors + weak glutes/abs</text>
+</svg>

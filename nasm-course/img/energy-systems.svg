@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190" width="220" height="190">
+  <rect width="220" height="190" fill="#f8fafc" rx="8"/>
+  <text x="110" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">Three Energy Systems</text>
+  <!-- ATP-PC column -->
+  <rect x="8" y="22" width="63" height="130" rx="6" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="39" y="36" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#dc2626">ATP-PC</text>
+  <text x="39" y="47" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Phosphagen</text>
+  <text x="39" y="63" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">⚡ 0–10 sec</text>
+  <text x="39" y="76" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">No oxygen</text>
+  <text x="39" y="87" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">No lactate</text>
+  <text x="39" y="100" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#dc2626" font-weight="bold">Fastest</text>
+  <text x="39" y="112" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#64748b">Sprint, jump</text>
+  <text x="39" y="122" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#64748b">Olympic lift</text>
+  <text x="39" y="136" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#94a3b8">~2 ATP/glucose</text>
+  <!-- Glycolytic column -->
+  <rect x="78" y="22" width="63" height="130" rx="6" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="109" y="36" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#b45309">Glycolytic</text>
+  <text x="109" y="47" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Anaerobic</text>
+  <text x="109" y="63" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">🔥 10s – 2 min</text>
+  <text x="109" y="76" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">No oxygen</text>
+  <text x="109" y="87" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Produces lactate</text>
+  <text x="109" y="100" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#b45309" font-weight="bold">Moderate</text>
+  <text x="109" y="112" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#64748b">400m sprint</text>
+  <text x="109" y="122" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#64748b">Tabata interval</text>
+  <text x="109" y="136" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#94a3b8">~2 ATP/glucose</text>
+  <!-- Oxidative column -->
+  <rect x="148" y="22" width="63" height="130" rx="6" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.5"/>
+  <text x="179" y="36" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#065f46">Oxidative</text>
+  <text x="179" y="47" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Aerobic</text>
+  <text x="179" y="63" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">🫀 2 min+</text>
+  <text x="179" y="76" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Requires oxygen</text>
+  <text x="179" y="87" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">No lactate (net)</text>
+  <text x="179" y="100" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#065f46" font-weight="bold">Most ATP</text>
+  <text x="179" y="112" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#64748b">Distance run</text>
+  <text x="179" y="122" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#64748b">Cycling, rowing</text>
+  <text x="179" y="136" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#94a3b8">30-36 ATP/glucose</text>
+  <!-- Duration bar -->
+  <rect x="8" y="160" width="205" height="12" rx="4" fill="#e2e8f0"/>
+  <rect x="8" y="160" width="63" height="12" rx="4" fill="#ef4444" fill-opacity="0.7"/>
+  <text x="110" y="169" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#475569">← Duration of effort →</text>
+  <!-- EPOC note -->
+  <rect x="8" y="175" width="205" height="12" rx="4" fill="#dbeafe"/>
+  <text x="110" y="184" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e40af">EPOC: post-exercise O₂ consumption restores ATP-PC &amp; clears lactate</text>
+</svg>

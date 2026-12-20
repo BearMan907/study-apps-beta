@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090d14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trading">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@600&display=swap">
+<style>
+/* Concept: a trader's desk after hours. Bloomberg-terminal amber on near-black ink, a live chart
+   scrolling behind the page, and the course itself treated like a marked-up study binder:
+   flat sheets, ruled lines, handwritten margin notes. Dark by design; light is an opt-in. */
+:root {
+  --bg: #090d14; --sheet: #0f1520; --sheet2: #151d2b; --rule: #222d3f; --rule-soft: #1a2333;
+  --text: #e4e9f1; --muted: #8a96aa; --accent: #f0a92e; --accent-ink: #1b1204;
+  --blue: #5aa7ff; --green: #2fbf7f; --red: #ef5b5f; --gold: #f0a92e; --note: #f3d27a; --note-ink: #2a2110;
+  --grid: rgba(130, 160, 210, .085); --candle-up: rgba(47, 191, 127, .30); --candle-dn: rgba(239, 91, 95, .26); --ma: rgba(240, 169, 46, .30);
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --r: 6px; color-scheme: dark;
+}
+html.lightmode {
+  --bg: #eceae4; --sheet: #fbfaf7; --sheet2: #f1efe9; --rule: #d6d2c8; --rule-soft: #e4e0d7;
+  --text: #16191f; --muted: #5d6370; --accent: #a86a00; --accent-ink: #ffffff;
+  --blue: #1f62b8; --green: #13804f; --red: #c2363b; --gold: #a86a00; --note: #f6dd8c; --note-ink: #2a2110;
+  --grid: rgba(40, 50, 70, .08); --candle-up: rgba(19, 128, 79, .24); --candle-dn: rgba(194, 54, 59, .20); --ma: rgba(168, 106, 0, .28);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.62 var(--font-body); }
+a { color: var(--blue); }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-stretch: 104%; text-wrap: balance; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; margin: 0 0 6px; line-height: 1.15; letter-spacing: -.015em; }
+h2 { font-size: 22px; font-weight: 750; margin: 30px 0 10px; }
+h3 { font-size: 17px; font-weight: 700; margin: 22px 0 8px; }
+.stat .n, .timer, .pill, .score-big, .num-col { font-variant-numeric: tabular-nums; }
+.label { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+.hand { font-family: var(--font-hand); font-weight: 600; }
+
+/* ── Backdrop ── */
+#backdrop { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ── Header ── */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); border-bottom: 1px solid var(--rule); }
+.top-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; flex-wrap: wrap; max-width: 1160px; margin: 0 auto; }
+.brand { font: 800 18px/1 var(--font-display); cursor: pointer; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.brand svg { width: 24px; height: 24px; }
+nav.main { display: flex; gap: 2px; flex-wrap: wrap; flex: 1; }
+nav.main button, .btn-ghost { background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 9px; font-size: 14px; border-radius: 0; }
+nav.main button:hover { color: var(--text); }
+nav.main button.active { color: var(--text); border-bottom-color: var(--accent); }
+.search-box { flex: 0 1 200px; min-width: 130px; }
+.search-box input { width: 100%; padding: 7px 10px; border-radius: var(--r); border: 1px solid var(--rule); background: var(--sheet); color: var(--text); font: inherit; font-size: 14px; }
+.theme-toggle { background: var(--sheet); border: 1px solid var(--rule); color: var(--text); border-radius: var(--r); padding: 5px 9px; }
+.tape { border-top: 1px solid var(--rule-soft); overflow: hidden; white-space: nowrap; font: 500 12.5px/1 var(--font-mono); color: var(--muted); }
+.tape-inner { display: inline-block; padding: 7px 0; animation: tape 80s linear infinite; }
+.tape-inner span { margin: 0 20px; }
+.tape-inner b { color: var(--accent); font-weight: 500; margin-right: 7px; }
+@keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 40px; }
+main, footer.site { position: relative; z-index: 1; }
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 66ch; }
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: 18px; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); }
+.stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 22px; }
+.stat { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: 12px 14px; }
+.stat .n { font: 600 24px/1.2 var(--font-mono); }
+.stat .l { color: var(--muted); font-size: 13px; }
+
+/* ── Dashboard ── */
+.desk { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.06; margin: 4px 0 14px; max-width: 16ch; }
+.marker { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 45%, transparent) 62%, color-mix(in srgb, var(--accent) 45%, transparent) 90%, transparent 90%); padding: 0 2px; }
+.intro p { color: var(--muted); max-width: 56ch; margin: 0 0 18px; }
+.contents { margin-top: 30px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); }
+.contents h2 { margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--rule); font-size: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.contents h2 small { font: 400 13px var(--font-body); color: var(--muted); }
+.toc-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 13px 18px; border-bottom: 1px solid var(--rule-soft); cursor: pointer; }
+.toc-row:last-child { border-bottom: 0; }
+.toc-row:hover { background: var(--sheet2); }
+.toc-row .no { font: 600 15px var(--font-mono); color: var(--accent); }
+.toc-row .ti { font-weight: 650; }
+.toc-row .ti small { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; margin-top: 1px; }
+.toc-row .pg { font: 500 13px var(--font-mono); color: var(--muted); white-space: nowrap; }
+.toc-row .pg.done { color: var(--green); }
+.side { display: flex; flex-direction: column; gap: 18px; }
+.ticks { display: flex; flex-wrap: wrap; gap: 3px; margin: 10px 0 8px; }
+.ticks i { width: 9px; height: 14px; border-radius: 1px; background: var(--rule); }
+.ticks i.on { background: var(--green); }
+.ticks i.mod { margin-left: 5px; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14px; margin-top: 10px; }
+.kv span:nth-child(even) { font: 600 14px var(--font-mono); text-align: right; }
+.sticky { background: var(--note); color: var(--note-ink); padding: 16px 18px 18px; border-radius: 2px; transform: rotate(-1.2deg); box-shadow: 0 6px 14px rgba(0, 0, 0, .28); }
+.sticky .hand { font-size: 24px; line-height: 1; display: block; margin-bottom: 8px; }
+.sticky p { margin: 0; font-size: 15px; line-height: 1.5; }
+.sticky a { color: var(--note-ink); font-weight: 600; }
+.howto { margin: 0; padding-left: 20px; font-size: 14.5px; }
+.howto li { margin-bottom: 7px; }
+.howto a { cursor: pointer; }
+
+/* ── Module cards (used on module page header) ── */
+.glyph { color: var(--accent); display: inline-grid; place-items: center; }
+.glyph svg { width: 30px; height: 30px; }
+.bar { height: 5px; background: var(--rule); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--green); }
+.banner { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; margin-bottom: 18px; }
+.banner .glyph svg { width: 40px; height: 40px; margin-top: 6px; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.vid { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--rule-soft); text-decoration: none; color: var(--text); }
+.vid:first-of-type { border-top: 0; }
+.vid .play { width: 30px; height: 21px; border-radius: 5px; background: var(--red); flex: none; display: grid; place-items: center; margin-top: 2px; }
+.vid .play::after { content: ""; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+.vid small { display: block; color: var(--muted); font-size: 12px; }
+.note { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+
+.topic-list { list-style: none; padding: 0; margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); }
+.topic-list li { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; border-bottom: 1px solid var(--rule-soft); }
+.topic-list li:last-child { border-bottom: 0; }
+.topic-list li:hover { background: var(--sheet2); }
+.check { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--rule); flex: none; display: grid; place-items: center; font: 500 12px var(--font-mono); color: var(--muted); }
+.check.done { background: var(--green); border-color: var(--green); color: #fff; }
+.topic-list .t { flex: 1; min-width: 0; }
+.topic-list .t small { display: block; color: var(--muted); font-size: 13px; }
+.pill { font: 500 12px/1.6 var(--font-mono); padding: 1px 7px; border-radius: 4px; background: var(--sheet2); color: var(--muted); border: 1px solid var(--rule); white-space: nowrap; }
+.pill.good { color: var(--green); }
+.pill.bad { color: var(--red); }
+
+.btn { background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 17px; border-radius: var(--r); font-weight: 650; }
+.btn:hover { filter: brightness(1.06); }
+.btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--rule); font-weight: 600; }
+.btn.secondary:hover { border-color: var(--muted); }
+.btn.green { background: var(--green); color: #fff; }
+.btn:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.crumbs { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+.crumbs a { color: var(--muted); cursor: pointer; text-decoration: none; }
+.crumbs a:hover { color: var(--text); text-decoration: underline; }
+
+/* ── Lesson ── */
+.lesson-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; align-items: start; }
+.lesson-aside { position: sticky; top: 118px; display: flex; flex-direction: column; gap: 14px; }
+.lesson-aside .panel { padding: 14px; }
+.toc a { display: block; color: var(--muted); text-decoration: none; font-size: 13.5px; padding: 3px 0; cursor: pointer; }
+.toc a:hover { color: var(--text); }
+.lesson-meta { color: var(--muted); font-size: 14px; margin: 4px 0 20px; }
+.lesson { font-size: 16.5px; max-width: 70ch; }
+.lesson p { margin: 0 0 14px; }
+.lesson ul, .lesson ol { margin: 0 0 14px; padding-left: 22px; }
+.lesson li { margin-bottom: 4px; }
+.lesson code { background: var(--sheet2); padding: 1px 5px; border-radius: 4px; font: .9em var(--font-mono); }
+.table-wrap { overflow-x: auto; margin: 0 0 16px; }
+.lesson table, .table-wrap table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--sheet); }
+.lesson th, .lesson td, .table-wrap th, .table-wrap td { border-bottom: 1px solid var(--rule); padding: 8px 10px; text-align: left; vertical-align: top; }
+.lesson th, .table-wrap th { font-weight: 650; border-bottom: 2px solid var(--rule); background: transparent; }
+.callout { position: relative; background: var(--sheet2); padding: 14px 16px 14px; border-radius: var(--r); margin: 22px 0 18px; }
+.callout::before { content: "note"; position: absolute; top: -15px; left: 12px; font: 600 21px/1 var(--font-hand); color: var(--blue); background: var(--bg); padding: 0 6px; border-radius: 3px; transform: rotate(-2deg); }
+.callout.tip::before { content: "tip"; color: var(--green); }
+.callout.warn::before { content: "careful"; color: var(--red); }
+.callout.key::before { content: "remember this"; color: var(--accent); }
+.callout.key { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.callout > :last-child { margin-bottom: 0; }
+.figure { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: 14px; margin: 0 0 16px; text-align: center; }
+.figure svg { max-width: 100%; height: auto; }
+.figure svg text { font-family: var(--font-body); }
+.figure svg text.ann { font-family: var(--font-hand); font-weight: 600; }
+.figure .cap { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+.lesson-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+.study-tip { font-size: 14px; color: var(--muted); }
+.study-tip b { color: var(--text); }
+
+.gloss { border-bottom: 1px dotted var(--accent); cursor: help; }
+#tip { position: fixed; z-index: 100; max-width: 320px; background: var(--sheet); color: var(--text); border: 1px solid var(--accent); border-radius: var(--r); padding: 10px 12px; font-size: 14px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); display: none; pointer-events: none; }
+#tip b { display: block; margin-bottom: 4px; color: var(--accent); }
+
+/* ── Quiz ── */
+.q-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 13.5px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+.q-stem { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+.opts { display: flex; flex-direction: column; gap: 9px; }
+.opt { text-align: left; padding: 12px 14px; border-radius: var(--r); border: 1px solid var(--rule); background: var(--sheet2); color: var(--text); display: flex; gap: 12px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .ltr { font: 600 14px var(--font-mono); color: var(--muted); }
+.opt.correct { border-color: var(--green); background: color-mix(in srgb, var(--green) 15%, var(--sheet2)); }
+.opt.wrong { border-color: var(--red); background: color-mix(in srgb, var(--red) 15%, var(--sheet2)); }
+.opt.picked { border-color: var(--accent); }
+.explain { margin-top: 14px; padding: 12px 14px; border-radius: var(--r); background: var(--sheet2); border: 1px solid var(--green); }
+.explain.bad { border-color: var(--red); }
+.timer { font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
+.score-big { font: 700 52px/1 var(--font-mono); }
+.review-item { border-top: 1px solid var(--rule); padding: 14px 0; }
+
+/* ── Flashcards ── */
+.card-stage { perspective: 1200px; margin: 0 auto 18px; max-width: 540px; }
+.flash { height: 250px; position: relative; transform-style: preserve-3d; transition: transform .45s; cursor: pointer; }
+.flash.flipped { transform: rotateY(180deg); }
+.flash .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 4px; padding: 22px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--sheet); border: 1px solid var(--rule); font-size: 18px; overflow-y: auto; box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+  background-image: repeating-linear-gradient(transparent 0 31px, var(--rule-soft) 31px 32px); }
+.flash .front { font: 800 28px/1.15 var(--font-display); }
+.flash .back { transform: rotateY(180deg); }
+
+/* ── Forms ── */
+.form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.field input, .field select { width: 100%; padding: 9px 10px; border-radius: var(--r); border: 1px solid var(--rule); background: var(--sheet2); color: var(--text); font: inherit; }
+.calc-out { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 18px; }
+.warn-text { color: var(--red); }
+.gloss-list dt { font-weight: 700; margin-top: 14px; }
+.gloss-list dd { margin: 2px 0 0; color: var(--muted); }
+.empty { color: var(--muted); text-align: center; padding: 30px; }
+.hl { background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 2px; }
+footer.site { max-width: 1040px; margin: 0 auto; padding: 20px 16px 50px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); }
+
+
+/* ── Badges, certificate, plan, audio, coach ── */
+.badge-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.badge { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font: 600 11px var(--font-mono); background: var(--sheet2); color: var(--muted); border: 1px dashed var(--rule); flex: none; }
+.badge.on { background: var(--accent); color: var(--accent-ink); border: 0; }
+.badge-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); margin-bottom: 10px; }
+.badge-card { display: flex; gap: 12px; align-items: flex-start; padding: 14px; }
+.badge-card .badge { width: 38px; height: 38px; font-size: 14px; }
+.badge-card.locked { opacity: .6; }
+.cert { background: var(--sheet); border: 1px solid var(--rule); padding: 10px; max-width: 760px; }
+.cert-in { border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); padding: 34px 28px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center;
+  background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--accent) 4%, transparent) 14px 15px); }
+.cert-t { font: 800 30px/1.1 var(--font-display); }
+.cert-name { font: 600 44px/1.1 var(--font-hand); color: var(--text); border-bottom: 1px solid var(--rule); padding: 0 24px 4px; min-width: 60%; }
+.cert-foot { display: flex; justify-content: space-between; width: 100%; margin-top: 10px; font: 500 13px var(--font-mono); color: var(--muted); }
+.plan-form { display: flex; flex-direction: column; gap: 18px; }
+.plan-field label { display: block; font-weight: 650; margin-bottom: 6px; }
+.plan-field textarea, .plan-field select, .plan-field input, .coach input { width: 100%; padding: 9px 11px; border-radius: var(--r); border: 1px solid var(--rule); background: var(--sheet2); color: var(--text); font: inherit; resize: vertical; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 99px; font-size: 14px; cursor: pointer; background: var(--sheet2); }
+.chip:has(input:checked) { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 14%, var(--sheet2)); }
+.plan-sheet { margin-top: 22px; background: var(--sheet); border: 1px solid var(--rule); padding: 24px; background-image: repeating-linear-gradient(transparent 0 33px, var(--rule-soft) 33px 34px); }
+.ps-row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--rule-soft); }
+.ps-k { color: var(--muted); font-size: 14px; }
+.listen { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: -6px 0 20px; }
+.listen select { background: var(--sheet2); color: var(--text); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 4px; }
+.reading { background: color-mix(in srgb, var(--accent) 13%, transparent); border-radius: 4px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 13%, transparent); transition: background .3s; }
+.coach { margin-top: 26px; }
+.chipbtn { padding: 6px 11px; font-size: 13.5px; }
+.coach-out { white-space: pre-wrap; font-size: 15.5px; line-height: 1.6; }
+.coach-out.on { margin-top: 14px; padding: 14px 16px; background: var(--sheet2); border-radius: var(--r); }
+#toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px); opacity: 0; z-index: 200; background: var(--note); color: var(--note-ink); padding: 12px 18px; border-radius: 3px; font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,.35); transition: opacity .25s, transform .25s; pointer-events: none; max-width: calc(100% - 32px); }
+#toast.show { opacity: 1; transform: translate(-50%, 0) rotate(-.6deg); }
+@media (max-width: 640px) { .ps-row { grid-template-columns: 1fr; gap: 2px; } .cert-name { font-size: 34px; } }
+.marker { white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .desk, .two-col, .lesson-wrap { grid-template-columns: minmax(0, 1fr); }
+  .lesson-aside { position: static; }
+  .sticky { transform: rotate(-.6deg); }
+}
+@media (max-width: 640px) {
+  .search-box { flex: 1 1 auto; }
+  nav.main { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; }
+  nav.main button { white-space: nowrap; }
+  .form, .calc-out, .stats { grid-template-columns: 1fr 1fr; }
+  .q-stem { font-size: 17px; }
+  .toc-row { grid-template-columns: 26px minmax(0, 1fr); }
+  .toc-row .pg { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape-inner { animation: none; }
+  .flash { transition: none; }
+}
+/* Desktop widget (installed app only) */
+.desk-install { display: inline-flex; }
+body.widget header.top, body.widget footer.site { display: none; }
+body.widget main { max-width: none; padding: 0 0 12px; }
+.wg-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 12px; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 92%, transparent); app-region: drag; -webkit-app-region: drag; font-family: var(--font-display); font-weight: 700; font-size: 14px; position: sticky; top: 0; z-index: 2; }
+.wg-bar svg { width: 18px; height: 18px; }
+.wg-bar .sp { flex: 1; }
+.wg-bar button { app-region: no-drag; -webkit-app-region: no-drag; background: none; border: 1px solid var(--rule); color: var(--muted); border-radius: 6px; font: 600 12px var(--font-body); padding: 3px 8px; cursor: pointer; }
+.wg-bar button:hover, .wg-bar button.on { color: var(--text); border-color: var(--accent); }
+.wg { display: flex; flex-direction: column; gap: 12px; padding: 12px; font-size: 14px; line-height: 1.5; }
+.wg .ticks { margin: 6px 0 2px; }
+.wg .ticks i { width: 6px; height: 11px; }
+.wg .ticks i.mod { margin-left: 3px; }
+.wg .kv3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+.wg .kv3 b { display: block; font: 700 18px var(--font-display); color: var(--text); }
+.wg .kv3 span { font-size: 11px; color: var(--muted); }
+.wg .card { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--sheet); cursor: pointer; }
+.wg .card .term { font: 700 15px var(--font-display); }
+.wg .card .def { margin-top: 6px; color: var(--muted); }
+.wg .hint { font-size: 12px; color: var(--muted); }
+.wg .next { display: block; font-weight: 600; cursor: pointer; color: var(--accent); }
+.wg .sticky { margin: 0; transform: none; }
+</style>
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="top-row">
+    <div class="brand" onclick="go('#/')">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="9" width="5" height="10" rx="1" fill="var(--red)"/><line x1="5.5" y1="5" x2="5.5" y2="22" stroke="var(--red)" stroke-width="1.6"/><rect x="10.5" y="6" width="5" height="12" rx="1" fill="var(--green)"/><line x1="13" y1="2" x2="13" y2="21" stroke="var(--green)" stroke-width="1.6"/><rect x="18" y="4" width="5" height="9" rx="1" fill="var(--accent)"/><line x1="20.5" y1="1" x2="20.5" y2="16" stroke="var(--accent)" stroke-width="1.6"/></svg>
+      Trading Academy
+    </div>
+    <nav class="main" id="nav">
+      <button data-r="#/">Dashboard</button>
+      <button data-r="#/drill">Drill</button>
+      <button data-r="#/exam">Assessment</button>
+      <button data-r="#/chart">Chart Drill</button>
+      <button data-r="#/journal">Journal</button>
+      <button data-r="#/plan">My Plan</button>
+      <button data-r="#/cards">Flashcards</button>
+      <button data-r="#/glossary">Glossary</button>
+      <button data-r="#/calc">Position Calc</button>
+    </nav>
+    <div class="search-box"><input id="search" type="search" placeholder="Search lessons…" autocomplete="off" aria-label="Search lessons"></div>
+    <span class="pill" id="syncPill" title="Where your progress is saved">This device only</span>
+    <button class="theme-toggle" id="themeBtn" title="Switch light / dark">◐</button>
+  </div>
+  <div class="tape" aria-hidden="true"><div class="tape-inner" id="tape"></div></div>
+</header>
+<main id="app"></main>
+<footer class="site">Trading Academy is educational content only, not financial advice. Trading involves substantial risk of loss. Never trade money you can't afford to lose.</footer>
+<div id="tip"></div>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["overlay"]}</script>
+
+<script src="data/glossary.js"></script>
+<script src="data/module1.js"></script>
+<script src="data/module2.js"></script>
+<script src="data/module3.js"></script>
+<script src="data/module4.js"></script>
+<script src="data/module5.js"></script>
+<script src="data/module6.js"></script>
+<script src="data/module7.js"></script>
+<script src="data/module8.js"></script>
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const MODULES = (window.TA_MODULES || []).slice().sort((a, b) => a.number - b.number);
+const GLOSSARY = window.TA_GLOSSARY || {};
+const PLANNED = [
+  { number: 1, title: "Market Fundamentals", subtitle: "How markets, orders, and brokers actually work" },
+  { number: 2, title: "Reading Price Charts", subtitle: "Candlesticks, trends, support & resistance" },
+  { number: 3, title: "Technical Indicators", subtitle: "Moving averages, RSI, MACD, volume, VWAP" },
+  { number: 4, title: "Swing Trading", subtitle: "Multi-day setups, scanning, entries and exits" },
+  { number: 5, title: "Day Trading", subtitle: "Intraday setups, opening range, momentum" },
+  { number: 6, title: "Risk Management", subtitle: "Position sizing, stops, R-multiples, expectancy" },
+  { number: 7, title: "Psychology, Journaling & Rules", subtitle: "Discipline, trade journals, PDT, wash sales, taxes" },
+  { number: 8, title: "Lessons from the Market Wizards", subtitle: "Stage analysis, market direction, asymmetry, probabilities" }
+];
+const ALL_Q = [];
+MODULES.forEach(m => (m.questions || []).forEach(q => ALL_Q.push(Object.assign({ module: m.number }, q))));
+const findModule = n => MODULES.find(m => m.number === +n);
+const topicTitle = (m, id) => ((m.topics || []).find(t => t.id === id) || {}).title || id;
+
+// ============================================================
+// STATE (localStorage, safe)
+// ============================================================
+const KEY = 'trading-academy-v1';
+let S = { done: {}, ans: {}, best: {}, streak: { last: '', count: 0 }, exams: [] };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+function save() { S.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} cloudSaveProgress(); }
+function today() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function bumpStreak() {
+  const t = today();
+  if (S.streak.last === t) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const ys = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+  S.streak.count = S.streak.last === ys ? S.streak.count + 1 : 1;
+  S.streak.last = t; save();
+}
+function recordAnswer(qid, right) {
+  const a = S.ans[qid] || { r: 0, w: 0 };
+  if (right) a.r++; else a.w++;
+  a.last = right ? 1 : 0;
+  S.ans[qid] = a; bumpStreak(); save();
+}
+
+// ============================================================
+// THEME
+// ============================================================
+(function () {
+  let t = null; try { t = localStorage.getItem('ta-theme'); } catch (e) {}
+  if (t === 'light') document.documentElement.classList.add('lightmode');
+  document.getElementById('themeBtn').onclick = () => {
+    const cur = document.documentElement.classList.toggle('lightmode') ? 'light' : 'dark';
+    try { localStorage.setItem('ta-theme', cur); } catch (e) {}
+  };
+})();
+
+// ============================================================
+// HELPERS
+// ============================================================
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function go(h) { location.hash = h; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pct(n, d) { return d ? Math.round(100 * n / d) : 0; }
+function moduleProgress(m) {
+  const t = m.topics || []; const d = t.filter(x => S.done[x.id]).length;
+  return { done: d, total: t.length, pct: pct(d, t.length) };
+}
+function inline(s) {
+  return s
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+}
+
+// Minimal markdown: headings, lists, tables, callouts (> [!tip]), raw HTML blocks, paragraphs
+function md(src) {
+  const lines = src.replace(/\r/g, '').split('\n');
+  let out = '', i = 0;
+  while (i < lines.length) {
+    const L = lines[i];
+    if (!L.trim()) { i++; continue; }
+    if (/^\s*</.test(L)) { // raw HTML block until blank line
+      let buf = []; while (i < lines.length && lines[i].trim()) buf.push(lines[i++]);
+      out += buf.join('\n'); continue;
+    }
+    let h = L.match(/^(#{2,4})\s+(.*)/);
+    if (h) { const lv = h[1].length; out += `<h${lv}>${inline(h[2])}</h${lv}>`; i++; continue; }
+    if (/^>\s?/.test(L)) {
+      let buf = []; while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
+      let cls = '', m = buf[0].match(/^\[!(\w+)\]\s*(.*)/);
+      if (m) { cls = m[1].toLowerCase(); buf.splice(0, 1, m[2] ? `**${m[2]}**` : '', ''); }
+      out += `<div class="callout ${cls}">${md(buf.join('\n'))}</div>`; continue;
+    }
+    if (/^\|/.test(L)) {
+      let rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim()));
+      let t = '<div class="table-wrap"><table><thead><tr>' + cells(rows[0]).map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+      rows.slice(2).forEach(r => t += '<tr>' + cells(r).map(c => `<td>${c}</td>`).join('') + '</tr>');
+      out += t + '</tbody></table></div>'; continue;
+    }
+    if (/^\s*[-*]\s+/.test(L)) {
+      let buf = []; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) buf.push(lines[i++].replace(/^\s*[-*]\s+/, ''));
+      out += '<ul>' + buf.map(b => `<li>${inline(b)}</li>`).join('') + '</ul>'; continue;
+    }
+    if (/^\s*\d+\.\s+/.test(L)) {
+      let buf = []; while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) buf.push(lines[i++].replace(/^\s*\d+\.\s+/, ''));
+      out += '<ol>' + buf.map(b => `<li>${inline(b)}</li>`).join('') + '</ol>'; continue;
+    }
+    let buf = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|>|\||\s*[-*]\s+|\s*\d+\.\s+|\s*<)/.test(lines[i])) buf.push(lines[i++]);
+    out += `<p>${inline(buf.join(' '))}</p>`;
+  }
+  return out;
+}
+
+// ============================================================
+// CANDLESTICK CHARTS
+// <div class="figure" data-candles="o h l c, o h l c, ..." data-lines="price|label|color; ..."
+//      data-marks="index|label|color; ..." data-volume="v, v, ..." data-cap="caption"></div>
+// colors: green, red, gold, accent, muted
+// ============================================================
+function drawCandles(el) {
+  const C = el.dataset.candles.split(',').map(s => s.trim().split(/\s+/).map(Number));
+  const lines = (el.dataset.lines || '').split(';').map(s => s.trim()).filter(Boolean).map(s => s.split('|'));
+  const marks = (el.dataset.marks || '').split(';').map(s => s.trim()).filter(Boolean).map(s => s.split('|'));
+  const vol = el.dataset.volume ? el.dataset.volume.split(',').map(Number) : null;
+  const col = c => `var(--${c || 'gold'})`;
+  const W = 560, padL = 10, padR = 110, top = 24, ph = vol ? 190 : 230, vh = vol ? 50 : 0, H = top + ph + vh + 24;
+  let lo = Math.min(...C.map(c => c[2]), ...lines.map(l => +l[0]));
+  let hi = Math.max(...C.map(c => c[1]), ...lines.map(l => +l[0]));
+  const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const y = p => top + (hi - p) / (hi - lo) * ph;
+  const step = (W - padL - padR) / C.length, bw = Math.max(3, Math.min(18, step * 0.62));
+  const x = i => padL + step * i + step / 2;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candlestick chart">`;
+  lines.forEach(([p, label, c]) => {
+    s += `<line x1="${padL}" x2="${W - padR + 6}" y1="${y(+p)}" y2="${y(+p)}" stroke="${col(c)}" stroke-width="1.5" stroke-dasharray="6 4"/>`
+       + `<text class="ann" x="${W - padR + 10}" y="${y(+p) + 5}" fill="${col(c)}" font-size="17">${esc(label)}</text>`;
+  });
+  C.forEach(([o, h, l, c], i) => {
+    const up = c >= o, color = up ? 'var(--green)' : 'var(--red)';
+    const yt = y(Math.max(o, c)), yb = y(Math.min(o, c));
+    s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(h)}" y2="${y(l)}" stroke="${color}" stroke-width="1.5"/>`
+       + `<rect x="${x(i) - bw / 2}" y="${yt}" width="${bw}" height="${Math.max(1.5, yb - yt)}" fill="${color}" rx="1"/>`;
+  });
+  // data-ma="period|label|color; ..." draws a simple moving average of closes
+  (el.dataset.ma || '').split(';').map(s => s.trim()).filter(Boolean).map(s => s.split('|')).forEach(([n, label, c], j) => {
+    n = +n; const pts = [];
+    C.forEach((_, i) => { if (i >= n - 1) { const avg = C.slice(i - n + 1, i + 1).reduce((a, k) => a + k[3], 0) / n; pts.push(`${x(i)},${y(avg)}`); } });
+    if (pts.length) s += `<polyline points="${pts.join(' ')}" fill="none" stroke="${col(c)}" stroke-width="2"/>`
+      + `<text class="ann" x="${W - padR + 10}" y="${top + 16 + j * 18}" fill="${col(c)}" font-size="17">${esc(label)}</text>`;
+  });
+  marks.forEach(([i, label, c]) => {
+    const k = +i, cy = y(C[k][2]) + 16;
+    s += `<text x="${x(k)}" y="${Math.min(cy, top + ph + 14)}" text-anchor="middle" fill="${col(c)}" font-size="17" class="ann">↑ ${esc(label)}</text>`;
+  });
+  if (vol) {
+    const vmax = Math.max(...vol), base = top + ph + 20 + vh;
+    vol.forEach((v, i) => {
+      const hgt = v / vmax * vh, up = C[i] && C[i][3] >= C[i][0];
+      s += `<rect x="${x(i) - bw / 2}" y="${base - hgt}" width="${bw}" height="${hgt}" fill="${up ? 'var(--green)' : 'var(--red)'}" opacity=".45"/>`;
+    });
+    s += `<text x="${padL}" y="${base - vh - 4}" fill="var(--muted)" font-size="11">Volume</text>`;
+  }
+  s += '</svg>';
+  el.innerHTML = s + (el.dataset.cap ? `<div class="cap">${esc(el.dataset.cap)}</div>` : '');
+}
+
+// ============================================================
+// GLOSSARY TOOLTIPS
+// ============================================================
+const GLOSS_INDEX = [];
+Object.keys(GLOSSARY).forEach(k => {
+  const g = GLOSSARY[k];
+  [g.term].concat(g.aliases || []).forEach(name => GLOSS_INDEX.push({ name, key: k }));
+});
+GLOSS_INDEX.sort((a, b) => b.name.length - a.name.length);
+const GLOSS_RE = GLOSS_INDEX.length
+  ? new RegExp('\\b(' + GLOSS_INDEX.map(g => g.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'i')
+  : null;
+function lookupGloss(text) { const t = text.toLowerCase(); const g = GLOSS_INDEX.find(x => x.name.toLowerCase() === t); return g && g.key; }
+
+function applyGlossary(root) {
+  if (!GLOSS_RE) return;
+  const used = new Set();
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest('h1,h2,h3,h4,code,svg,.gloss,th') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    let text = node.nodeValue, frag = null, m;
+    while (text && (m = text.match(GLOSS_RE))) {
+      const key = lookupGloss(m[1]);
+      const before = text.slice(0, m.index);
+      frag = frag || document.createDocumentFragment();
+      if (key && !used.has(key)) {
+        used.add(key);
+        frag.appendChild(document.createTextNode(before));
+        const span = document.createElement('span');
+        span.className = 'gloss'; span.dataset.k = key; span.textContent = m[1];
+        frag.appendChild(span);
+      } else {
+        frag.appendChild(document.createTextNode(before + m[1]));
+      }
+      text = text.slice(m.index + m[1].length);
+    }
+    if (frag) { frag.appendChild(document.createTextNode(text)); node.parentNode.replaceChild(frag, node); }
+  });
+}
+(function () {
+  const tip = document.getElementById('tip');
+  function show(el) {
+    const g = GLOSSARY[el.dataset.k]; if (!g) return;
+    tip.innerHTML = `<b>${esc(g.term)}</b>${esc(g.def)}`;
+    tip.style.display = 'block';
+    const r = el.getBoundingClientRect();
+    let x = Math.min(r.left, window.innerWidth - tip.offsetWidth - 12);
+    let y = r.bottom + 8; if (y + tip.offsetHeight > window.innerHeight) y = r.top - tip.offsetHeight - 8;
+    tip.style.left = Math.max(8, x) + 'px'; tip.style.top = y + 'px';
+  }
+  document.addEventListener('mouseover', e => { const el = e.target.closest('.gloss'); if (el) show(el); });
+  document.addEventListener('mouseout', e => { if (e.target.closest('.gloss')) tip.style.display = 'none'; });
+  document.addEventListener('click', e => { const el = e.target.closest('.gloss'); if (el) show(el); else tip.style.display = 'none'; });
+  window.addEventListener('scroll', () => tip.style.display = 'none', { passive: true });
+})();
+
+// ============================================================
+// MODULE META — icon, outcomes and outside videos for each module
+// Videos are third-party YouTube links picked by title/channel; not reviewed frame by frame.
+// ============================================================
+const G = {
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18V8M9 18V5M14 18v-7M19 18V3"/><path d="M2 21h20"/></svg>',
+  candles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v18M12 6v14M18 2v14"/><rect x="4" y="8" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="16" y="5" width="4" height="7" rx="1" fill="currentColor"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 16c3 0 4-8 7-8s3 6 6 6 4-7 7-7"/><path d="M2 20h20" opacity=".5"/></svg>',
+  swing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18l5-6 4 3 8-10"/><path d="M15 5h5v5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  mind: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4h10a2 2 0 012 2v14l-4-2-4 2-4-2V6a2 2 0 012-2z"/><path d="M9 9h6M9 13h4"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></svg>'
+};
+const yt = id => 'https://www.youtube.com/watch?v=' + id;
+const META = {
+  1: { glyph: G.book, time: 'Foundations', videos: [
+    { t: 'Market, limit, and stop orders explained', s: 'Robinhood', u: yt('KrlbpZUrswE') },
+    { t: 'Stock market order types explained (market, limit, stop, stop-limit, trailing stop)', s: 'YouTube', u: yt('nNgDAxzGwcU') }] },
+  2: { glyph: G.candles, time: 'Foundations', videos: [
+    { t: 'How to read candlestick charts (the simple way)', s: 'YouTube', u: yt('xVjlWFPBDm8') },
+    { t: 'Chart patterns: cup with handle', s: "Investor's Business Daily", u: yt('9HHfYUbQQQA') }] },
+  3: { glyph: G.wave, time: 'Foundations', videos: [
+    { t: 'What is VWAP? How day traders use it (under a minute)', s: 'YouTube', u: yt('nj_VQuzDniI') },
+    { t: 'VWAP explained, with a live trade example', s: 'TraderTV Live', u: yt('qMj0_YKazbE') }] },
+  4: { glyph: G.swing, time: 'Strategy', videos: [
+    { t: 'How to buy stocks: the cup-with-handle pattern', s: "Investor's Business Daily", u: yt('HBT_0M2RN-Y') },
+    { t: 'Breakouts, home runs & exponential returns: Kristjan Kullamägi interview', s: 'Chat With Traders', u: yt('K0F73Sq90j0') }] },
+  5: { glyph: G.clock, time: 'Strategy', videos: [
+    { t: 'Opening range breakout strategy explained (part 1 of 6)', s: 'YouTube', u: yt('st5e-YJRfKc') },
+    { t: "Qullamaggie's opening range breakout entries (1, 5 and 60-minute)", s: 'YouTube', u: yt('YgHf3ipfDmQ') }] },
+  6: { glyph: G.shield, time: 'Survival', videos: [
+    { t: 'Understanding the 1% risk rule (and 0.5%, 2%)', s: 'YouTube', u: yt('tgazikLDq_w') },
+    { t: 'How to size your trading positions the right way', s: 'YouTube', u: yt('pT940x_zEeQ') }] },
+  7: { glyph: G.mind, time: 'Survival', videos: [
+    { t: 'Mark Douglas: Trading in the Zone (the five fundamental truths)', s: 'YouTube', u: yt('AoW_ght6yQA') }] },
+  8: { glyph: G.crown, time: 'Edge', videos: [
+    { t: 'How to analyze stocks using stage analysis, ft. Stan Weinstein', s: 'YouTube', u: yt('xRUVtA5lWVM') },
+    { t: 'Volatility contraction pattern (VCP) by Mark Minervini', s: 'YouTube', u: yt('5n01mI7zUbI') },
+    { t: "Qullamaggie's episodic pivot strategy explained", s: 'YouTube', u: yt('0l185cn1d0Y') }] }
+};
+const ytSearch = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+
+// Pro tips pulled from every lesson's "key" callout
+const PRO_TIPS = [];
+MODULES.forEach(m => m.topics.forEach(t => {
+  const re = /^> \[!key\]\s*(.*)\n((?:>.*\n?)*)/gm; let k;
+  while ((k = re.exec(t.content))) {
+    const body = k[2].split('\n').map(l => l.replace(/^>\s?/, '')).filter(l => l && !/^[-*\d]/.test(l.trim())).join(' ');
+    if (k[1]) PRO_TIPS.push({ title: k[1], body, m: m.number, t: t.id });
+  }
+}));
+const STUDY_TIPS = [
+  '<b>Teach it back.</b> Explain this lesson out loud in 60 seconds without looking. Whatever you stumble on is what to reread.',
+  '<b>Space it out.</b> Take this lesson\'s quiz again in two or three days. Remembering after a gap is what makes it stick.',
+  '<b>Make it visual.</b> Open any real chart and find one example of what this lesson describes.',
+  '<b>One rule at a time.</b> Pick one idea from this lesson and add it to your written trading plan.',
+  '<b>Drill your misses.</b> The Drill tab automatically brings back questions you got wrong.',
+  '<b>Practice it.</b> Use the Chart Drill to apply this lesson before you ever risk real money.'
+];
+const words = s => s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const readMin = t => Math.max(2, Math.round(words(t.content) / 210));
+function nextLesson() {
+  for (const m of MODULES) for (const t of m.topics) if (!S.done[t.id]) return { m, t };
+  return null;
+}
+function ring(p) {
+  const r = 38, c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 92 92" role="img" aria-label="${p}% complete"><circle cx="46" cy="46" r="${r}" fill="none" stroke="var(--panel2)" stroke-width="9"/>
+    <circle cx="46" cy="46" r="${r}" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c * p / 100} ${c}" transform="rotate(-90 46 46)"/>
+    <text x="46" y="53" text-anchor="middle">${p}%</text></svg>`;
+}
+
+// ============================================================
+// VIEWS
+// ============================================================
+function viewHome() {
+  const answered = Object.values(S.ans);
+  const totalAns = answered.reduce((s, a) => s + a.r + a.w, 0), totalRight = answered.reduce((s, a) => s + a.r, 0);
+  const allTopics = MODULES.reduce((s, m) => s + m.topics.length, 0), topicsDone = MODULES.reduce((s, m) => s + m.topics.filter(t => S.done[t.id]).length, 0);
+  const lastExam = S.exams[S.exams.length - 1], nx = nextLesson();
+  const day = Math.floor(Date.now() / 86400000), tip = PRO_TIPS[day % PRO_TIPS.length];
+  const started = topicsDone > 0 || totalAns > 0;
+  const ticks = MODULES.map(m => m.topics.map((t, i) => `<i class="${S.done[t.id] ? 'on' : ''}${i === 0 && m.number > 1 ? ' mod' : ''}" title="M${m.number}: ${esc(t.title)}"></i>`).join('')).join('');
+  const rows = MODULES.map(m => {
+    const pr = moduleProgress(m);
+    return `<div class="toc-row" onclick="go('#/m/${m.number}')">
+      <span class="no">${m.number}</span>
+      <span class="ti">${esc(m.title)}<small>${esc(m.subtitle || '')}</small></span>
+      <span class="pg ${pr.done === pr.total ? 'done' : ''}">${pr.done === pr.total ? 'done ✓' : `${pr.done} of ${pr.total}`}</span></div>`;
+  }).join('');
+  $app.innerHTML = `<div class="desk">
+    <div>
+      <section class="intro">
+        <h1>Learn to trade without <span class="marker">blowing up</span> your account.</h1>
+        <p>A swing and day trading course in ${MODULES.length} parts: how orders fill, how to read a chart, how to size a position, and the habits that separate the traders who last from the ones who don't.</p>
+        <div class="row">
+          ${nx ? `<button class="btn" onclick="go('#/l/${nx.m.number}/${nx.t.id}')">${started ? 'Pick up where you left off' : 'Start lesson 1'}</button>` : `<button class="btn" onclick="go('#/exam')">Take the skills assessment</button>`}
+          <button class="btn secondary" onclick="go('#/chart')">Practice on a chart</button>
+        </div>
+      </section>
+      <section class="contents">
+        <h2>Contents <small>${allTopics} lessons · ${ALL_Q.length} questions</small></h2>
+        ${rows}
+      </section>
+    </div>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">Your progress</div>
+        <div><strong>${topicsDone}</strong> of ${allTopics} lessons finished</div>
+        <div class="ticks" aria-label="One mark per lesson">${ticks}</div>
+        ${nx ? `<div class="study-tip">Up next: <a style="cursor:pointer" onclick="go('#/l/${nx.m.number}/${nx.t.id}')">${esc(nx.t.title)}</a> (Module ${nx.m.number})</div>` : '<div class="study-tip">Every lesson is done. Keep your edge sharp with the drill.</div>'}
+        <div class="kv">
+          <span>Quiz accuracy</span><span>${totalAns ? pct(totalRight, totalAns) + '%' : '—'}</span>
+          <span>Questions answered</span><span>${totalAns}</span>
+          <span>Days in a row</span><span>${S.streak.count || 0}</span>
+          <span>Last assessment</span><span>${lastExam ? lastExam.score + '%' : '—'}</span>
+        </div>
+        <div id="badgeStrip"></div>
+      </div>
+      ${tip ? `<div class="sticky"><span class="hand">Note to self</span>
+        <p><strong>${inline(esc(tip.title))}.</strong> ${inline(esc(tip.body))} <a style="cursor:pointer" onclick="go('#/l/${tip.m}/${tip.t}')">Lesson →</a></p></div>` : ''}
+      <div class="panel">
+        <div class="label">How to get the most out of this</div>
+        <ol class="howto">
+          <li>Read one lesson at a time. Hover the dotted words for quick definitions.</li>
+          <li>Take the lesson quiz. 70% marks it done.</li>
+          <li>Every few days, run the <a onclick="go('#/drill')">drill</a>. It brings back what you missed.</li>
+          <li>Plan trades in the <a onclick="go('#/chart')">chart drill</a> before you risk a dollar.</li>
+          <li>Log paper trades in the <a onclick="go('#/journal')">journal</a> and let the numbers tell you what works.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>`;
+  if (typeof renderBadgeStrip === 'function') renderBadgeStrip();
+}
+
+function viewModule(n) {
+  const m = findModule(n); if (!m) return go('#/');
+  const pr = moduleProgress(m), meta = META[m.number] || {};
+  const mins = m.topics.reduce((s, t) => s + readMin(t), 0);
+  let html = `<div class="crumbs"><a onclick="go('#/')">Contents</a> › Module ${m.number}</div>
+  <div class="banner"><div class="glyph">${meta.glyph || ''}</div>
+    <div><h1>Module ${m.number}: ${esc(m.title)}</h1>
+    <p class="sub" style="margin:0">${esc(m.subtitle || '')}. ${m.topics.length} lessons, about ${mins} minutes of reading.</p></div></div>
+  <div class="row" style="margin-bottom:18px">
+    <button class="btn" onclick="go('#/quiz/m/${m.number}')">Module quiz (${(m.questions || []).length} questions)</button>
+    <span class="study-tip">${pr.done} of ${pr.total} lessons done</span>
+  </div>
+  <div class="two-col"><ul class="topic-list">`;
+  m.topics.forEach((t, i) => {
+    const qs = (m.questions || []).filter(q => q.topic === t.id).length, b = S.best[t.id];
+    html += `<li onclick="go('#/l/${m.number}/${t.id}')">
+      <span class="check ${S.done[t.id] ? 'done' : ''}">${S.done[t.id] ? '✓' : i + 1}</span>
+      <span class="t"><strong>${esc(t.title)}</strong><small>${readMin(t)} min read · ${qs} questions</small></span>
+      ${b !== undefined ? `<span class="pill ${b >= 70 ? 'good' : 'bad'}">best ${b}%</span>` : ''}</li>`;
+  });
+  html += `</ul><div style="display:flex;flex-direction:column;gap:14px">
+    ${meta.videos && meta.videos.length ? `<div class="panel"><div class="label">Videos that go with this module</div>
+      ${meta.videos.map(v => `<a class="vid" href="${v.u}" target="_blank" rel="noopener"><span class="play"></span><span>${esc(v.t)}<small>${esc(v.s)} · YouTube</small></span></a>`).join('')}
+      <div class="note">These are outside videos, not part of the course. If one disagrees with a lesson, go with the lesson's risk rules.</div></div>` : ''}
+    <div class="panel"><div class="label">Study tip</div><p class="study-tip" style="margin:0">${STUDY_TIPS[m.number % STUDY_TIPS.length]}</p></div>
+  </div></div>`;
+  $app.innerHTML = html;
+}
+
+function viewLesson(n, tid) {
+  const m = findModule(n); if (!m) return go('#/');
+  const idx = m.topics.findIndex(t => t.id === tid); if (idx < 0) return go('#/m/' + n);
+  const t = m.topics[idx], prev = m.topics[idx - 1], next = m.topics[idx + 1], meta = META[m.number] || {};
+  const qs = (m.questions || []).filter(q => q.topic === t.id).length;
+  const heads = (t.content.match(/^## .+$/gm) || []).map(h => h.replace(/^## /, '').replace(/\*\*/g, ''));
+  $app.innerHTML = `<div class="crumbs"><a onclick="go('#/')">Contents</a> › <a onclick="go('#/m/${m.number}')">Module ${m.number}</a> › Lesson ${idx + 1} of ${m.topics.length}</div>
+    <h1>${esc(t.title)}</h1>
+    <div class="lesson-meta">About ${readMin(t)} minutes · ${qs} quiz questions${S.done[t.id] ? ' · <span style="color:var(--green)">completed ✓</span>' : ''}</div>
+    <div id="lessonTools"></div>
+    <div class="lesson-wrap">
+      <div>
+        <article class="lesson" id="lesson">${md(t.content)}</article>
+        <div id="coachBox"></div>
+        <div class="panel row" style="justify-content:space-between;margin-top:22px">
+          <span>Ready? ${qs} questions on this lesson.</span>
+          <button class="btn green" onclick="go('#/quiz/t/${m.number}/${t.id}')">Take the quiz</button>
+        </div>
+        <div class="lesson-nav">
+          ${prev ? `<button class="btn secondary" onclick="go('#/l/${m.number}/${prev.id}')">← ${esc(prev.title)}</button>` : '<span></span>'}
+          ${next ? `<button class="btn secondary" onclick="go('#/l/${m.number}/${next.id}')">${esc(next.title)} →</button>` : `<button class="btn secondary" onclick="go('#/m/${m.number}')">Back to module</button>`}
+        </div>
+      </div>
+      <aside class="lesson-aside">
+        ${heads.length > 1 ? `<div class="panel"><div class="label">In this lesson</div><nav class="toc">${heads.map((h, i) => `<a onclick="document.getElementById('h-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(h)}</a>`).join('')}</nav></div>` : ''}
+        <div class="panel"><div class="label">Watch it explained</div>
+          <a class="vid" href="${ytSearch(t.title + ' trading explained')}" target="_blank" rel="noopener"><span class="play"></span><span>Search YouTube for “${esc(t.title)}”</span></a>
+          ${meta.videos && meta.videos[0] ? `<a class="vid" href="${meta.videos[0].u}" target="_blank" rel="noopener"><span class="play"></span><span>${esc(meta.videos[0].t)}<small>${esc(meta.videos[0].s)}</small></span></a>` : ''}
+        </div>
+        <div class="panel"><div class="label">Study tip</div><div class="study-tip">${STUDY_TIPS[idx % STUDY_TIPS.length]}</div></div>
+      </aside>
+    </div>`;
+  const art = document.getElementById('lesson');
+  art.querySelectorAll('h2').forEach((h, i) => { h.id = 'h-' + i; h.style.scrollMarginTop = '120px'; });
+  art.querySelectorAll('[data-candles]').forEach(drawCandles);
+  applyGlossary(art);
+  if (typeof lessonExtras === 'function') lessonExtras(m, t);
+  window.scrollTo(0, 0);
+}
+
+// ============================================================
+// BACKDROP — faint grid and slowly drifting candles behind the page
+// ============================================================
+(function backdrop() {
+  const cv = document.getElementById('backdrop'); if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const mq = q => (window.matchMedia ? matchMedia(q) : { matches: false, addEventListener() {} });
+  const still = mq('(prefers-reduced-motion: reduce)').matches;
+  let W, H, dpr, candles = [], offset = 0, colors = {}, last = 0;
+  const STEP = 22;
+  function readColors() { const cs = getComputedStyle(document.documentElement); ['--grid', '--candle-up', '--candle-dn', '--ma'].forEach(k => colors[k] = cs.getPropertyValue(k).trim()); }
+  function seed() {
+    candles = []; let p = H * 0.62;
+    const n = Math.ceil(W / STEP) + 4;
+    for (let i = 0; i < n; i++) candles.push(nextCandle(candles[i - 1] ? candles[i - 1].c : p));
+  }
+  function nextCandle(o) {
+    // gentle mean-reverting random walk so the line stays on screen
+    const drift = (H * 0.55 - o) * 0.02, c = o + drift + (Math.random() - 0.5) * H * 0.05;
+    const hi = Math.min(o, c) - Math.random() * H * 0.02, lo = Math.max(o, c) + Math.random() * H * 0.02;
+    return { o, c, hi, lo, v: 0.25 + Math.random() * 0.75 * (Math.abs(c - o) / (H * 0.03) + 0.3) };
+  }
+  function size() {
+    dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); seed(); draw();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = colors['--grid']; ctx.lineWidth = 1;
+    for (let x = -(offset % 88); x < W; x += 88) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 88) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    candles.forEach((k, i) => {
+      const x = i * STEP - offset, up = k.c < k.o;
+      ctx.strokeStyle = ctx.fillStyle = up ? colors['--candle-up'] : colors['--candle-dn'];
+      ctx.beginPath(); ctx.moveTo(x + 6, k.hi); ctx.lineTo(x + 6, k.lo); ctx.stroke();
+      ctx.fillRect(x + 1, Math.min(k.o, k.c), 10, Math.max(2, Math.abs(k.c - k.o)));
+      // volume bars along the bottom
+      const vh = Math.min(1, k.v) * H * 0.09;
+      ctx.globalAlpha = 0.55; ctx.fillRect(x + 1, H - vh, 10, vh); ctx.globalAlpha = 1;
+    });
+    // 10-period moving average through the closes
+    ctx.strokeStyle = colors['--ma']; ctx.lineWidth = 2; ctx.beginPath();
+    candles.forEach((k, i) => {
+      if (i < 9) return;
+      const avg = candles.slice(i - 9, i + 1).reduce((a, q) => a + q.c, 0) / 10, x = i * STEP - offset + 6;
+      i === 9 ? ctx.moveTo(x, avg) : ctx.lineTo(x, avg);
+    });
+    ctx.stroke(); ctx.lineWidth = 1;
+  }
+  function tick(ts) {
+    if (!document.hidden && ts - last > 50) {
+      last = ts; offset += 0.6;
+      if (offset >= STEP) { offset -= STEP; candles.shift(); candles.push(nextCandle(candles[candles.length - 1].c)); }
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  readColors(); size();
+  addEventListener('resize', () => { clearTimeout(size.t); size.t = setTimeout(size, 150); });
+  new MutationObserver(() => { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  if (!still) requestAnimationFrame(tick);
+})();
+
+// Ticker tape of trading rules
+(function () {
+  const rules = ['Stop first, then size', 'Risk 1% or less per trade', 'Cut losses short', 'Let winners run', 'Never average down',
+    'Trade with the market', 'Cash is a position', 'Judge in sets of 20', 'No setup, no trade', 'Know the earnings date',
+    'Size down fast, size up slowly', 'Process over outcome'];
+  const one = rules.map(r => `<span><b>▲</b>${r}</span>`).join('');
+  const el = document.getElementById('tape'); if (el) el.innerHTML = one + one;
+})();
+
+// ---------------- QUIZ ENGINE ----------------
+let Q = null, timerId = null;
+function startQuiz(questions, opts) {
+  clearInterval(timerId);
+  // shuffle answer order so the correct letter isn't predictable
+  questions = questions.map(q => {
+    const order = shuffle([0, 1, 2, 3].slice(0, q.options.length));
+    return Object.assign({}, q, { options: order.map(k => q.options[k]), correct: order.indexOf(q.correct) });
+  });
+  Q = Object.assign({ list: questions, i: 0, picks: [], mode: 'learn', title: 'Quiz', back: '#/' }, opts);
+  if (Q.minutes) {
+    Q.endAt = Date.now() + Q.minutes * 60000;
+    timerId = setInterval(() => {
+      const el = document.getElementById('timer');
+      const left = Q.endAt - Date.now();
+      if (left <= 0) { clearInterval(timerId); finishQuiz(); return; }
+      if (el) el.textContent = fmtTime(left);
+    }, 1000);
+  }
+  renderQ();
+}
+function fmtTime(ms) { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function renderQ() {
+  const q = Q.list[Q.i], pick = Q.picks[Q.i], answered = pick !== undefined;
+  const reveal = answered && Q.mode === 'learn';
+  const L = 'ABCD';
+  let opts = q.options.map((o, k) => {
+    let cls = 'opt';
+    if (reveal) { if (k === q.correct) cls += ' correct'; else if (k === pick) cls += ' wrong'; }
+    else if (k === pick) cls += ' picked';
+    return `<button class="${cls}" ${reveal ? 'disabled' : ''} onclick="pickQ(${k})"><span class="ltr">${L[k]}</span><span>${inline(esc(o))}</span></button>`;
+  }).join('');
+  const last = Q.i === Q.list.length - 1;
+  $app.innerHTML = `<div class="crumbs"><a onclick="quitQuiz(this)">‹ Exit</a></div>
+    <h1 style="font-size:22px">${esc(Q.title)}</h1>
+    <div class="panel" style="margin-top:14px">
+      <div class="q-head"><span>Question ${Q.i + 1} of ${Q.list.length}</span>
+        ${Q.minutes ? `<span class="timer" id="timer">${fmtTime(Q.endAt - Date.now())}</span>` : ''}
+        <span>Module ${q.module}</span></div>
+      <p class="q-stem">${inline(esc(q.stem))}</p>
+      <div class="opts">${opts}</div>
+      ${reveal ? `<div class="explain ${pick === q.correct ? '' : 'bad'}"><strong>${pick === q.correct ? 'Correct.' : 'Not quite. The answer is ' + L[q.correct] + '.'}</strong> ${inline(esc(q.explanation || ''))}</div>` : ''}
+      <div class="row" style="justify-content:space-between;margin-top:18px">
+        <button class="btn secondary" ${Q.i === 0 ? 'disabled' : ''} onclick="Q.i--;renderQ()">← Back</button>
+        ${last ? `<button class="btn green" ${answered ? '' : 'disabled'} onclick="finishQuiz()">Finish</button>`
+               : `<button class="btn" ${answered ? '' : 'disabled'} onclick="Q.i++;renderQ()">Next →</button>`}
+      </div>
+    </div>`;
+}
+function pickQ(k) {
+  if (Q.mode === 'learn' && Q.picks[Q.i] !== undefined) return;
+  const first = Q.picks[Q.i] === undefined;
+  Q.picks[Q.i] = k;
+  if (Q.mode === 'learn' && first) recordAnswer(Q.list[Q.i].id, k === Q.list[Q.i].correct);
+  renderQ();
+}
+function quitQuiz(el) {
+  if (el && el.dataset.armed) { clearInterval(timerId); go(Q.back); return; }
+  if (el) { el.dataset.armed = 1; el.textContent = 'Tap again to exit (quiz progress is lost)'; el.style.color = 'var(--red)'; }
+}
+function finishQuiz() {
+  clearInterval(timerId);
+  const right = Q.list.filter((q, i) => Q.picks[i] === q.correct).length;
+  const score = pct(right, Q.list.length);
+  if (Q.mode === 'exam') {
+    Q.list.forEach((q, i) => { if (Q.picks[i] !== undefined) recordAnswer(q.id, Q.picks[i] === q.correct); });
+    S.exams.push({ date: today(), score, n: Q.list.length }); save();
+    if (score >= 80 && Q.list.length >= 40) toast('You passed the skills assessment. Your certificate is unlocked on the Badges page.');
+  }
+  if (Q.topicId) {
+    S.best[Q.topicId] = Math.max(S.best[Q.topicId] || 0, score);
+    if (score >= 70) S.done[Q.topicId] = true;
+    save();
+  }
+  checkBadges();
+  const L = 'ABCD';
+  const misses = Q.list.map((q, i) => ({ q, p: Q.picks[i] })).filter(x => x.p !== x.q.correct);
+  let html = `<h1>${esc(Q.title)}: results</h1>
+    <div class="panel row" style="gap:24px;margin:16px 0">
+      <div class="score-big" style="color:${score >= 70 ? 'var(--green)' : 'var(--red)'}">${score}%</div>
+      <div><div><strong>${right} of ${Q.list.length}</strong> correct</div>
+      <div style="color:var(--muted)">${score >= 70 ? (Q.topicId ? 'Lesson marked complete.' : 'Solid work.') : 'Score 70%+ to pass. Review the misses below and try again.'}</div></div>
+    </div>
+    <div class="row" style="margin-bottom:20px">
+      <button class="btn" onclick="go('${Q.back}')">Continue</button>
+      ${misses.length ? `<button class="btn secondary" onclick="retryMisses()">Retry the ${misses.length} I missed</button>` : ''}
+    </div>`;
+  if (misses.length) {
+    html += `<div class="panel"><h3 style="margin-top:0">Review</h3>` + misses.map(({ q, p }) => `
+      <div class="review-item"><p style="font-weight:600;margin:0 0 6px">${inline(esc(q.stem))}</p>
+      ${p !== undefined ? `<div class="warn-text">Your answer: ${L[p]}) ${inline(esc(q.options[p]))}</div>` : '<div class="warn-text">Not answered</div>'}
+      <div style="color:var(--green)">Correct: ${L[q.correct]}) ${inline(esc(q.options[q.correct]))}</div>
+      <div style="color:var(--muted);margin-top:4px">${inline(esc(q.explanation || ''))}</div></div>`).join('') + '</div>';
+  }
+  Q.misses = misses.map(x => x.q);
+  $app.innerHTML = html; window.scrollTo(0, 0);
+}
+function retryMisses() { startQuiz(shuffle(Q.misses), { title: 'Retry misses', back: Q.back, mode: 'learn' }); }
+
+function routeQuiz(parts) {
+  if (!ALL_Q.length) { $app.innerHTML = '<p class="empty">No questions yet.</p>'; return; }
+  if (parts[0] === 'm') {
+    const m = findModule(parts[1]); if (!m) return go('#/');
+    startQuiz(shuffle(ALL_Q.filter(q => q.module === m.number)), { title: `Module ${m.number} quiz`, back: '#/m/' + m.number });
+  } else if (parts[0] === 't') {
+    const m = findModule(parts[1]); if (!m) return go('#/');
+    startQuiz(shuffle(ALL_Q.filter(q => q.module === m.number && q.topic === parts[2])),
+      { title: topicTitle(m, parts[2]) + ' quiz', back: '#/m/' + m.number, topicId: parts[2] });
+  }
+}
+
+function viewDrill() {
+  // weight: never seen = 2, missed last time = 4, ratio of wrong adds more, mastered (3+ right, last right) = 0.3
+  const weighted = ALL_Q.map(q => {
+    const a = S.ans[q.id];
+    let w = 2;
+    if (a) { w = a.last ? 0.6 : 4; w += 2 * a.w / (a.r + a.w); if (a.r >= 3 && a.last) w = 0.3; }
+    return { q, w: w * Math.random() };
+  }).sort((a, b) => b.w - a.w);
+  const weak = ALL_Q.filter(q => S.ans[q.id] && !S.ans[q.id].last).length;
+  const unseen = ALL_Q.filter(q => !S.ans[q.id]).length;
+  $app.innerHTML = `<h1>Adaptive Drill</h1>
+    <p class="sub">Pulls questions you've missed and haven't seen yet, and spends less time on ones you've mastered.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">${weak}</div><div class="l">Missed last time</div></div>
+      <div class="stat"><div class="n">${unseen}</div><div class="l">Not seen yet</div></div>
+      <div class="stat"><div class="n">${ALL_Q.length}</div><div class="l">Total questions</div></div>
+    </div>
+    <div class="row">${[10, 20, 40].map(n => `<button class="btn ${n === 20 ? '' : 'secondary'}" onclick="startDrill(${n})">${n} questions</button>`).join('')}</div>`;
+  window._drillPool = weighted.map(x => x.q);
+}
+function startDrill(n) { startQuiz(window._drillPool.slice(0, Math.min(n, ALL_Q.length)), { title: 'Adaptive drill', back: '#/drill' }); }
+
+function viewExam() {
+  const n = Math.min(60, ALL_Q.length);
+  const hist = S.exams.slice(-8).reverse();
+  $app.innerHTML = `<h1>Skills Assessment</h1>
+    <p class="sub">${n} mixed questions across every module, 75 seconds each, answers revealed at the end. Aim for 80%+ before you put real money on the line.</p>
+    <div class="row" style="margin-bottom:22px"><button class="btn" onclick="startExam()">Start assessment (${Math.round(n * 1.25)} min)</button></div>
+    ${hist.length ? `<div class="panel"><h3 style="margin-top:0">History</h3>${hist.map(e => `<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><span>${e.date}</span><span>${e.n} Qs</span><strong style="color:${e.score >= 80 ? 'var(--green)' : 'var(--red)'}">${e.score}%</strong></div>`).join('')}</div>` : ''}`;
+}
+function startExam() {
+  // balance across modules
+  const byMod = {}; ALL_Q.forEach(q => (byMod[q.module] = byMod[q.module] || []).push(q));
+  const mods = Object.keys(byMod).map(k => shuffle(byMod[k]));
+  const n = Math.min(60, ALL_Q.length), out = [];
+  let k = 0; while (out.length < n) { const pool = mods[k++ % mods.length]; if (pool.length) out.push(pool.pop()); }
+  startQuiz(shuffle(out), { title: 'Skills assessment', back: '#/exam', mode: 'exam', minutes: Math.round(n * 1.25) });
+}
+
+// ---------------- FLASHCARDS ----------------
+let FC = null;
+function viewCards() {
+  const keys = Object.keys(GLOSSARY);
+  if (!keys.length) { $app.innerHTML = '<p class="empty">No flashcards yet.</p>'; return; }
+  FC = { deck: shuffle(keys), i: 0, known: 0 };
+  renderCard();
+}
+function renderCard() {
+  if (FC.i >= FC.deck.length) {
+    $app.innerHTML = `<h1>Deck complete</h1><p class="sub">You knew ${FC.known} of ${FC.deck.length} terms.</p><button class="btn" onclick="viewCards()">Shuffle & restart</button>`;
+    return;
+  }
+  const g = GLOSSARY[FC.deck[FC.i]];
+  $app.innerHTML = `<h1>Flashcards</h1><p class="sub">Tap the card to flip it. Card ${FC.i + 1} of ${FC.deck.length}.</p>
+    <div class="card-stage"><div class="flash" id="flash" onclick="this.classList.toggle('flipped')">
+      <div class="face front">${esc(g.term)}</div><div class="face back">${esc(g.def)}</div></div></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn secondary" onclick="FC.i++;renderCard()">Still learning</button>
+      <button class="btn green" onclick="FC.known++;FC.i++;renderCard()">Got it</button></div>`;
+}
+
+function viewGlossary() {
+  const keys = Object.keys(GLOSSARY).sort((a, b) => GLOSSARY[a].term.localeCompare(GLOSSARY[b].term));
+  $app.innerHTML = `<h1>Glossary</h1><p class="sub">${keys.length} terms. These also show as underlined hover terms inside lessons.</p>
+    <div class="field" style="max-width:360px;margin-bottom:10px"><input id="gf" placeholder="Filter terms…"></div>
+    <dl class="gloss-list panel" id="gl"></dl>`;
+  const draw = f => {
+    document.getElementById('gl').innerHTML = keys.filter(k => !f || (GLOSSARY[k].term + ' ' + GLOSSARY[k].def).toLowerCase().includes(f))
+      .map(k => `<dt>${esc(GLOSSARY[k].term)}</dt><dd>${esc(GLOSSARY[k].def)}</dd>`).join('') || '<p class="empty">No matches.</p>';
+  };
+  draw('');
+  document.getElementById('gf').oninput = e => draw(e.target.value.toLowerCase().trim());
+}
+
+// ---------------- POSITION SIZE CALCULATOR ----------------
+let CALC = { acct: 10000, risk: 1, entry: 50, stop: 48, target: 56, side: 'long' };
+try { const c = localStorage.getItem('ta-calc'); if (c) CALC = Object.assign(CALC, JSON.parse(c)); } catch (e) {}
+function viewCalc() {
+  const f = (id, label, step) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" step="${step}" value="${CALC[id]}"></div>`;
+  $app.innerHTML = `<h1>Position Size Calculator</h1>
+    <p class="sub">Size every trade from your stop, not from a gut feeling. Enter your account, the % you'll risk, and your levels.</p>
+    <div class="panel"><div class="form">
+      ${f('acct', 'Account size ($)', '100')}${f('risk', 'Risk per trade (%)', '0.25')}
+      <div class="field"><label for="side">Direction</label><select id="side"><option value="long">Long (buy)</option><option value="short">Short (sell)</option></select></div>
+      ${f('entry', 'Entry price', '0.01')}${f('stop', 'Stop-loss price', '0.01')}${f('target', 'Target price', '0.01')}
+    </div><div class="calc-out" id="cout"></div></div>
+    <div class="callout key" style="margin-top:18px"><strong>The formula:</strong> Shares = (Account × Risk %) ÷ (distance from entry to stop). Your stop sets the size, so a wider stop means fewer shares.</div>`;
+  document.getElementById('side').value = CALC.side;
+  document.querySelectorAll('.form input, .form select').forEach(el => el.oninput = calc);
+  calc();
+}
+function calc() {
+  ['acct', 'risk', 'entry', 'stop', 'target'].forEach(k => CALC[k] = parseFloat(document.getElementById(k).value) || 0);
+  CALC.side = document.getElementById('side').value;
+  try { localStorage.setItem('ta-calc', JSON.stringify(CALC)); } catch (e) {}
+  const { acct, risk, entry, stop, target, side } = CALC;
+  const dollarRisk = acct * risk / 100;
+  const perShare = side === 'long' ? entry - stop : stop - entry;
+  const reward = side === 'long' ? target - entry : entry - target;
+  const box = (n, l, cls) => `<div class="stat"><div class="n ${cls || ''}" style="font-size:22px">${n}</div><div class="l">${l}</div></div>`;
+  const out = document.getElementById('cout');
+  if (perShare <= 0) { out.innerHTML = `<p class="warn-text">Your stop must be ${side === 'long' ? 'below' : 'above'} your entry for a ${side} trade.</p>`; return; }
+  const shares = Math.floor(dollarRisk / perShare);
+  const posVal = shares * entry;
+  const rr = reward > 0 ? (reward / perShare) : 0;
+  const money = v => '$' + v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  out.innerHTML = box(shares.toLocaleString(), 'Shares to trade')
+    + box(money(shares * perShare), 'Actual $ at risk')
+    + box(money(posVal), `Position value (${pct(posVal, acct)}% of account)`, posVal > acct ? 'warn-text' : '')
+    + box(rr ? rr.toFixed(2) + 'R' : '—', 'Reward : risk', rr >= 2 ? '' : 'warn-text')
+    + box(reward > 0 ? money(shares * reward) : '—', 'Profit if target hits')
+    + (posVal > acct ? `<p class="warn-text" style="grid-column:1/-1">Position is bigger than your account. That would need margin. Tighten the stop or cut risk.</p>` : '')
+    + (rr && rr < 2 ? `<p class="warn-text" style="grid-column:1/-1">Under 2R. Many traders skip setups that don't pay at least 2× the risk.</p>` : '');
+}
+
+// ---------------- SEARCH ----------------
+function viewSearch(q) {
+  const term = q.toLowerCase().trim();
+  const strip = s => s.replace(/<[^>]+>/g, ' ').replace(/[#*>|`]/g, '');
+  const hits = [];
+  if (term.length >= 2) MODULES.forEach(m => m.topics.forEach(t => {
+    const plain = strip(t.content), i = plain.toLowerCase().indexOf(term);
+    if (i >= 0 || t.title.toLowerCase().includes(term)) {
+      const s = Math.max(0, i - 70), snip = i >= 0 ? plain.slice(s, i + term.length + 90) : plain.slice(0, 160);
+      hits.push({ m, t, snip: esc(snip).replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), x => `<span class="hl">${x}</span>`) });
+    }
+  }));
+  const gh = Object.keys(GLOSSARY).filter(k => (GLOSSARY[k].term + ' ' + (GLOSSARY[k].aliases || []).join(' ')).toLowerCase().includes(term));
+  $app.innerHTML = `<h1>Search: “${esc(q)}”</h1>
+    ${gh.length ? `<div class="panel" style="margin-bottom:14px"><dl class="gloss-list" style="margin:0">${gh.map(k => `<dt>${esc(GLOSSARY[k].term)}</dt><dd>${esc(GLOSSARY[k].def)}</dd>`).join('')}</dl></div>` : ''}
+    <ul class="topic-list">${hits.map(h => `<li onclick="go('#/l/${h.m.number}/${h.t.id}')"><span class="t"><strong>M${h.m.number} · ${esc(h.t.title)}</strong><br><span style="color:var(--muted);font-size:14px">…${h.snip}…</span></span></li>`).join('')}</ul>
+    ${!hits.length && !gh.length ? '<p class="empty">No results.</p>' : ''}`;
+}
+let sTimer;
+document.getElementById('search').addEventListener('input', e => {
+  clearTimeout(sTimer); const v = e.target.value;
+  sTimer = setTimeout(() => { if (v.trim().length >= 2) go('#/search/' + encodeURIComponent(v)); }, 300);
+});
+
+// ============================================================
+// CHART DRILL — random practice charts, plan entry/stop/target, then reveal
+// ============================================================
+const rnd = (a, b) => a + Math.random() * (b - a);
+// Build candles from segments [count, drift per candle (% of price), volatility %]
+function buildCandles(start, segs) {
+  const out = []; let p = start;
+  segs.forEach(([n, drift, vol]) => {
+    for (let i = 0; i < n; i++) {
+      const o = p, c = Math.max(1, o * (1 + drift / 100 + rnd(-vol, vol) / 100));
+      const h = Math.max(o, c) * (1 + rnd(0, vol * 0.6) / 100), l = Math.min(o, c) * (1 - rnd(0, vol * 0.6) / 100);
+      out.push([o, h, l, c]); p = c;
+    }
+  });
+  return out.map(k => k.map(v => Math.round(v * 100) / 100));
+}
+const SCENARIOS = [
+  { id: 'flag', name: 'Bull flag', dir: 'long',
+    make: () => ({ past: [[12, 0.15, 1.0], [6, 1.6, 0.9], [6, -0.25, 0.5]],
+      futureWin: [[3, 1.4, 0.9], [9, 0.5, 1.0]], futureLose: [[2, 0.2, 0.6], [4, -1.3, 1.0], [6, -0.3, 1.0]], pWin: 0.6 }),
+    coach: 'Tight flag after a strong pole on fading volume. Plan: buy stop just above the flag high, stop under the flag low, target 2R or more.' },
+  { id: 'pullback', name: 'Pullback in uptrend', dir: 'long',
+    make: () => ({ past: [[10, 0.7, 1.0], [5, -0.8, 0.7], [8, 0.9, 1.0], [4, -0.9, 0.6]],
+      futureWin: [[2, 0.6, 0.8], [10, 0.8, 1.0]], futureLose: [[3, -1.2, 1.0], [9, -0.4, 1.0]], pWin: 0.58 }),
+    coach: 'Higher highs and higher lows, now pulling back toward the moving average. Plan: buy above the prior candle high, stop below the pullback low, target the prior high or beyond.' },
+  { id: 'range', name: 'Range near breakout', dir: 'long',
+    make: () => ({ past: [[8, 0.6, 1.0], [5, 0.5, 0.9], [5, -0.5, 0.9], [5, 0.5, 0.8], [4, -0.3, 0.7], [3, 0.4, 0.5]],
+      futureWin: [[3, 1.5, 0.9], [9, 0.5, 1.0]], futureLose: [[2, 0.4, 0.8], [4, -1.4, 1.0], [6, -0.2, 1.0]], pWin: 0.55 }),
+    coach: 'Price is coiling under resistance it has tested several times. Plan: buy stop just above range resistance, stop below the most recent swing low inside the range.' },
+  { id: 'downtrend', name: 'Bounce in a downtrend', dir: 'pass',
+    make: () => ({ past: [[10, -0.8, 1.1], [4, 0.7, 0.8], [7, -0.9, 1.0], [4, 0.8, 0.7]],
+      futureWin: [[2, 0.3, 0.8], [3, -1.3, 1.0], [7, -0.5, 1.1]], futureLose: [[4, 0.8, 1.0], [8, 0.2, 1.0]], pWin: 0.75 }),
+    coach: 'Lower highs and lower lows. This is a bounce inside a downtrend, not a long setup. Best plan for most traders: pass. Experienced traders might short a failure at resistance.' },
+  { id: 'extended', name: 'Extended run (chase risk)', dir: 'pass',
+    make: () => ({ past: [[10, 0.3, 0.9], [9, 1.9, 1.1]],
+      futureWin: [[2, 0.6, 1.3], [4, -1.8, 1.4], [6, -0.4, 1.1]], futureLose: [[12, 0.7, 1.1]], pWin: 0.75 }),
+    coach: 'Nine straight strong candles, far above any support. Buying here means a far stop or no logical stop. Best plan: pass and wait for a base or pullback.' }
+];
+let CD = null, CD_MODE = 'practice', cdTimer = null;
+try { CD_MODE = localStorage.getItem('ta-cdmode') || 'practice'; } catch (e) {}
+const PRICES = window.TA_PRICES || null;
+function setDrillMode(m) { CD_MODE = m; try { localStorage.setItem('ta-cdmode', m); } catch (e) {} newChartDrill(); }
+function newChartDrill() {
+  clearInterval(cdTimer);
+  if (CD_MODE === 'real' && PRICES) return newRealDrill();
+  const sc = SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)];
+  const def = sc.make(), win = Math.random() < def.pWin;
+  const all = buildCandles(Math.round(rnd(20, 150)), def.past.concat(win ? def.futureWin : def.futureLose));
+  const nPast = def.past.reduce((s, x) => s + x[0], 0);
+  CD = { mode: 'practice', sc, win, hist: [], past: all.slice(0, nPast), future: all.slice(nPast), lines: {}, step: 'entry', revealed: false, shown: 0, replay: false };
+  viewChartDrill();
+}
+// Real charts: a random window of a real stock's daily history, ticker and dates hidden until the end
+function newRealDrill() {
+  const tickers = Object.keys(PRICES), tk = tickers[Math.floor(Math.random() * tickers.length)], bars = PRICES[tk];
+  const i = 110 + Math.floor(Math.random() * (bars.length - 110 - 22));
+  const ohlc = b => [b[1], b[2], b[3], b[4]];
+  CD = { mode: 'real', ticker: tk, hist: bars.slice(i - 110, i - 60).map(ohlc), past: bars.slice(i - 60, i).map(ohlc),
+    future: bars.slice(i, i + 20).map(ohlc), vol: bars.slice(i - 60, i + 20).map(b => b[5]),
+    startDay: bars[i - 60][0], endDay: bars[i - 1][0], lastDay: bars[i + 19][0],
+    lines: {}, step: 'entry', revealed: false, shown: 0, replay: false };
+  viewChartDrill();
+}
+const dayStr = d => new Date(d * 86400000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+function atr(c, n) { const s = c.slice(-n); return s.reduce((a, k) => a + (k[1] - k[2]), 0) / s.length; }
+function sma(series, i, n) { if (i < n - 1) return null; let s = 0; for (let k = i - n + 1; k <= i; k++) s += series[k][3]; return s / n; }
+function drillSVG() {
+  const shown = CD.revealed ? CD.future.length : CD.shown;
+  const C = CD.past.concat(CD.future.slice(0, shown)), total = CD.past.length + CD.future.length;
+  const W = 640, padL = 8, padR = 74, top = 16, ph = 300, H = top + ph + 16;
+  // scale from visible candles only, so empty space doesn't give away the hidden outcome
+  const vals = C.flatMap(k => [k[1], k[2]]).concat(Object.values(CD.lines));
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  const y = p => top + (hi - p) / (hi - lo) * ph, step = (W - padL - padR) / total, bw = Math.max(3, step * 0.62);
+  const x = i => padL + step * i + step / 2;
+  CD.scale = { lo, hi, top, ph, H };
+  let s = `<svg id="cdsvg" viewBox="0 0 ${W} ${H}" style="cursor:${CD.step !== 'ready' && !CD.revealed && !CD.replay ? 'crosshair' : 'default'};touch-action:manipulation">`;
+  // moving averages (real charts use hidden history so the lines start at the left edge)
+  const all = CD.hist.concat(C), off = CD.hist.length;
+  [[10, 'var(--accent)'], ...(CD.mode === 'real' ? [[50, 'var(--blue)']] : [])].forEach(([n, colr]) => {
+    const pts = []; C.forEach((_, i) => { const v = sma(all, i + off, n); if (v !== null) pts.push(`${x(i)},${y(v)}`); });
+    if (pts.length) s += `<polyline points="${pts.join(' ')}" fill="none" stroke="${colr}" stroke-width="1.6" opacity=".75"/>`;
+  });
+  const divX = padL + step * CD.past.length;
+  s += `<line x1="${divX}" x2="${divX}" y1="${top}" y2="${top + ph}" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  if (!CD.revealed && shown === 0) s += `<text class="ann" x="${divX + 10}" y="${top + 22}" fill="var(--muted)" font-size="19">what happens next?</text>`;
+  C.forEach(([o, h, l, c], i) => {
+    const col = c >= o ? 'var(--green)' : 'var(--red)', yt = y(Math.max(o, c)), yb = y(Math.min(o, c));
+    s += `<g opacity="${i >= CD.past.length ? 0.88 : 1}"><line x1="${x(i)}" x2="${x(i)}" y1="${y(h)}" y2="${y(l)}" stroke="${col}" stroke-width="1.3"/>`
+       + `<rect x="${x(i) - bw / 2}" y="${yt}" width="${bw}" height="${Math.max(1.2, yb - yt)}" fill="${col}"/></g>`;
+  });
+  const LC = { entry: 'accent', stop: 'red', target: 'green' };
+  Object.entries(CD.lines).forEach(([k, p]) => {
+    s += `<line x1="${padL}" x2="${W - padR + 4}" y1="${y(p)}" y2="${y(p)}" stroke="var(--${LC[k]})" stroke-width="2" stroke-dasharray="7 4"/>`
+       + `<text class="ann" x="${W - padR + 8}" y="${y(p) - 2}" fill="var(--${LC[k]})" font-size="17">${k}</text>`
+       + `<text x="${W - padR + 8}" y="${y(p) + 12}" fill="var(--${LC[k]})" font-size="11">${p.toFixed(2)}</text>`;
+  });
+  return s + '</svg>';
+}
+function viewChartDrill() {
+  if (!CD) return newChartDrill();
+  const key = CD.mode === 'real' ? 'chartReal' : 'chart', st = S[key] || { n: 0, R: 0, good: 0 };
+  const last = CD.past[CD.past.length - 1], a = atr(CD.past, 10);
+  const prompts = { entry: 'Tap the chart to set your <strong>entry</strong> price.', stop: 'Now tap to set your <strong>stop-loss</strong>.', target: 'Now tap to set your <strong>profit target</strong>.', ready: 'Plan set. Replay it or jump to the outcome.' };
+  $app.innerHTML = `<h1>Chart Drill</h1>
+    <p class="sub">${CD.mode === 'real'
+      ? 'A real stock, real daily candles. The name and dates stay hidden until the end so hindsight can\'t help you. Amber line = 10-day average, blue = 50-day.'
+      : 'A made-up practice chart built to teach one setup at a time. Amber line = 10-day average.'} Plan the trade or pass, then watch what happened.</p>
+    <div class="row" style="margin-bottom:16px">
+      <span class="study-tip">${st.n} played · ${st.R >= 0 ? '+' : ''}${st.R.toFixed(1)}R total · ${pct(st.good, st.n)}% of plans matched the coach</span>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px;font-size:14px;color:var(--muted)">
+        <span>Last close <strong style="color:var(--text)">$${last[3].toFixed(2)}</strong> · ATR(10) ≈ $${a.toFixed(2)}</span>
+        <span id="cdprompt">${CD.revealed || CD.replay ? '' : prompts[CD.step]}</span></div>
+      <div class="figure" style="padding:6px;margin:0" id="cdfig">${drillSVG()}</div>
+      <div id="cdplan" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:14px" id="cdbtns"></div>
+    </div>
+    <div id="cdresult"></div>`;
+  drawPlan();
+  if (!CD.revealed && !CD.replay) {
+    const svg = document.getElementById('cdsvg');
+    svg.addEventListener('click', e => {
+      if (CD.step === 'ready') return;
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const yy = pt.matrixTransform(svg.getScreenCTM().inverse()).y, sc = CD.scale;
+      const price = Math.round((sc.hi - (yy - sc.top) / sc.ph * (sc.hi - sc.lo)) * 100) / 100;
+      CD.lines[CD.step] = price;
+      CD.step = { entry: 'stop', stop: 'target', target: 'ready' }[CD.step];
+      viewChartDrill();
+    });
+  } else if (CD.revealed) showDrillResult();
+}
+function drawPlan() {
+  const L = CD.lines, btns = document.getElementById('cdbtns'), plan = document.getElementById('cdplan');
+  if (L.entry && L.stop) {
+    const dir = L.stop < L.entry ? 'long' : 'short', risk = Math.abs(L.entry - L.stop);
+    const rr = L.target ? (dir === 'long' ? L.target - L.entry : L.entry - L.target) / risk : null;
+    const bad = L.target && rr <= 0;
+    let live = '';
+    if (CD.replay && !CD.revealed) {
+      const r = simulate(L, CD.shown);
+      live = ` · <strong>${r.filled ? `in the trade, ${r.R >= 0 ? '+' : ''}${r.R.toFixed(2)}R open` : 'waiting for your entry'}</strong> · candle ${CD.shown} of ${CD.future.length}`;
+    }
+    plan.innerHTML = `<span class="pill">${dir}</span> Risk $${risk.toFixed(2)}/share (${(risk / atr(CD.past, 10)).toFixed(1)} ATR)`
+      + (rr !== null ? ` · Reward:risk <strong style="color:${rr >= 2 ? 'var(--green)' : 'var(--red)'}">${rr.toFixed(2)}R</strong>` : '') + live
+      + (bad ? `<div class="warn-text" style="margin-top:6px">Your target is on the wrong side of your entry. Reset and try again.</div>` : '');
+  }
+  if (CD.revealed) { btns.innerHTML = `<button class="btn" onclick="newChartDrill()">Next chart →</button>`; return; }
+  if (CD.replay) {
+    btns.innerHTML = `<button class="btn secondary" onclick="toggleReplay()">${cdTimer ? 'Pause' : 'Play'}</button>
+      <button class="btn secondary" onclick="stepReplay()">Next candle</button>
+      <button class="btn secondary" onclick="exitNow()">Exit at market now</button>`;
+    return;
+  }
+  btns.innerHTML = `${CD.step === 'ready' ? `<button class="btn" onclick="startReplay()">Replay candle by candle</button>
+    <button class="btn secondary" onclick="revealDrill(false)">Jump to the outcome</button>` : ''}
+    <button class="btn secondary" onclick="CD.lines={};CD.step='entry';viewChartDrill()">Reset lines</button>
+    <button class="btn secondary" onclick="revealDrill(true)">Pass on this chart</button>`;
+}
+function validPlan() {
+  const L = CD.lines; if (!L.entry || !L.stop || !L.target) return false;
+  const dir = L.stop < L.entry ? 1 : -1;
+  if ((L.target - L.entry) * dir <= 0) { document.getElementById('cdprompt').innerHTML = '<span class="warn-text">Your target needs to be on the profit side of your entry. Reset and try again.</span>'; return false; }
+  return true;
+}
+function startReplay() { if (!validPlan()) return; CD.replay = true; CD.shown = 0; toggleReplay(); }
+function toggleReplay() {
+  if (cdTimer) { clearInterval(cdTimer); cdTimer = null; drawPlan(); return; }
+  cdTimer = setInterval(stepReplay, 650); stepReplay();
+}
+function stepReplay() {
+  if (!CD || CD.revealed) return clearInterval(cdTimer);
+  CD.shown = Math.min(CD.future.length, CD.shown + 1);
+  const r = simulate(CD.lines, CD.shown);
+  if (r.done) { clearInterval(cdTimer); cdTimer = null; return revealDrill(false, r); }
+  document.getElementById('cdfig').innerHTML = drillSVG(); drawPlan();
+}
+function exitNow() {
+  clearInterval(cdTimer); cdTimer = null;
+  const r = simulate(CD.lines, CD.shown);
+  if (!r.filled) return revealDrill(false, { filled: false, R: 0, how: 'You canceled before your entry filled' });
+  const ex = CD.future[CD.shown - 1][3], dir = CD.lines.stop < CD.lines.entry ? 1 : -1;
+  revealDrill(false, { filled: true, fill: r.fill, exit: ex, R: dir * (ex - r.fill) / Math.abs(CD.lines.entry - CD.lines.stop), how: 'You exited at market' });
+}
+// Simulate the plan on the first `upto` hidden candles. Entry above last close = buy stop; below = limit (mirrored for shorts).
+function simulate(L, upto) {
+  if (upto === undefined) upto = CD.future.length;
+  const dir = L.stop < L.entry ? 'long' : 'short', risk = Math.abs(L.entry - L.stop), last = CD.past[CD.past.length - 1][3], sgn = dir === 'long' ? 1 : -1;
+  let filled = false, fill = 0;
+  for (let i = 0; i < upto; i++) {
+    const [o, h, l, c] = CD.future[i];
+    if (!filled) {
+      const stopEntry = dir === 'long' ? L.entry >= last : L.entry <= last;
+      if (stopEntry) {
+        if (dir === 'long' && h >= L.entry) { filled = true; fill = Math.max(o, L.entry); }
+        if (dir === 'short' && l <= L.entry) { filled = true; fill = Math.min(o, L.entry); }
+      } else {
+        if (dir === 'long' && l <= L.entry) { filled = true; fill = Math.min(o, L.entry); }
+        if (dir === 'short' && h >= L.entry) { filled = true; fill = Math.max(o, L.entry); }
+      }
+      if (!filled) continue;
+    }
+    // Conservative: if stop and target are both inside one candle, assume the stop hit first
+    const stopHit = dir === 'long' ? l <= L.stop : h >= L.stop, tgtHit = dir === 'long' ? h >= L.target : l <= L.target;
+    if (stopHit) { const ex = dir === 'long' ? Math.min(o, L.stop) : Math.max(o, L.stop); return { done: true, filled, fill, exit: ex, R: sgn * (ex - fill) / risk, how: ex !== L.stop ? 'Gapped through your stop' : 'Stopped out' }; }
+    if (tgtHit) { const ex = dir === 'long' ? Math.max(o, L.target) : Math.min(o, L.target); return { done: true, filled, fill, exit: ex, R: sgn * (ex - fill) / risk, how: 'Target hit' }; }
+  }
+  const end = upto >= CD.future.length;
+  if (!filled) return { done: end, filled: false, R: 0, how: 'Never filled, so no trade' };
+  const mark = CD.future[upto - 1][3];
+  return { done: end, filled, fill, exit: mark, R: sgn * (mark - fill) / risk, how: 'Still open at the end, closed at market' };
+}
+function revealDrill(passed, given) {
+  clearInterval(cdTimer); cdTimer = null;
+  const L = CD.lines;
+  if (!passed && !given && !validPlan()) return;
+  CD.passed = passed; CD.revealed = true; CD.replay = false;
+  CD.res = passed ? { R: 0, how: 'You passed' } : (given || simulate(L));
+  const a = atr(CD.past, 10), notes = [];
+  let good = true, longOK;
+  if (CD.mode === 'real') {
+    const all = CD.hist.concat(CD.past), n = all.length - 1, ma = sma(all, n, 50), maPrev = sma(all, n - 10, 50);
+    longOK = all[n][3] > ma && ma > maPrev;
+    CD.trendNote = longOK ? 'Price was above a rising 50-day average: an uptrend, so long setups were fair game.'
+      : `Price was ${all[n][3] > ma ? 'above' : 'below'} a ${ma > maPrev ? 'rising' : 'falling'} 50-day average. That isn't a clean uptrend, so passing (or a very selective trade) was the disciplined call.`;
+  } else longOK = CD.sc.dir !== 'pass';
+  if (!longOK) {
+    if (passed) notes.push('✓ Good read: this wasn\'t a quality long setup.');
+    else { good = false; notes.push('✗ Most disciplined traders would have passed on this chart.'); }
+  } else if (passed) { if (CD.mode === 'practice') { good = false; notes.push('✗ This was a valid setup. Passing is never wrong, but this one fit the plan.'); } else notes.push('✓ Passing is always allowed. The trend was up here, so a well-planned long was also fine.'); }
+  else {
+    const dir = L.stop < L.entry ? 'long' : 'short', risk = Math.abs(L.entry - L.stop), rr = Math.abs(L.target - L.entry) / risk;
+    if (dir !== 'long') { good = false; notes.push('✗ You went short against an uptrend.'); } else notes.push('✓ Direction matches the trend.');
+    if (risk < 0.5 * a) { good = false; notes.push(`✗ Stop is only ${(risk / a).toFixed(1)} ATR away, inside normal noise.`); }
+    else if (risk > 3 * a) { good = false; notes.push(`✗ Stop is ${(risk / a).toFixed(1)} ATR away. That's very loose, so your position would be tiny.`); }
+    else notes.push(`✓ Stop distance ${(risk / a).toFixed(1)} ATR is reasonable.`);
+    if (rr < 2) { good = false; notes.push(`✗ Reward:risk ${rr.toFixed(1)}R is under 2R.`); } else notes.push(`✓ Reward:risk ${rr.toFixed(1)}R.`);
+  }
+  CD.notes = notes; CD.good = good;
+  const key = CD.mode === 'real' ? 'chartReal' : 'chart', st = S[key] || { n: 0, R: 0, good: 0 };
+  st.n++; st.R += CD.res.R; if (good) st.good++; S[key] = st; bumpStreak(); save();
+  if (typeof checkBadges === 'function') checkBadges();
+  viewChartDrill();
+}
+function showDrillResult() {
+  const r = CD.res, el = document.getElementById('cdresult');
+  const move = CD.mode === 'real' ? (CD.future[CD.future.length - 1][3] / CD.past[CD.past.length - 1][3] - 1) * 100 : 0;
+  el.innerHTML = `<div class="panel" style="margin-top:14px">
+    <div class="row" style="gap:20px">
+      <div class="score-big" style="font-size:40px;color:${r.R > 0 ? 'var(--green)' : r.R < 0 ? 'var(--red)' : 'var(--muted)'}">${r.R > 0 ? '+' : ''}${r.R.toFixed(2)}R</div>
+      <div><strong>${esc(r.how)}</strong>${r.filled ? `<div style="color:var(--muted)">Filled $${r.fill.toFixed(2)} → exit $${r.exit.toFixed(2)}</div>` : ''}
+      <div style="color:var(--muted)">${CD.mode === 'real'
+        ? `This was <strong style="color:var(--text)">${esc(CD.ticker)}</strong>, ${dayStr(CD.startDay)} to ${dayStr(CD.endDay)}. Over the next 20 trading days it moved ${move >= 0 ? '+' : ''}${move.toFixed(1)}%.`
+        : `Practice scenario: ${esc(CD.sc.name)}. This chart ${CD.win ? 'followed through' : 'failed'}.`}</div></div>
+    </div>
+    <h3>Your plan</h3><div>${CD.notes.map(n => `<div>${esc(n)}</div>`).join('')}</div>
+    <div class="callout key" style="margin-top:24px"><strong>Coach's read:</strong> ${esc(CD.mode === 'real' ? CD.trendNote : CD.sc.coach)}</div>
+    ${CD.good && r.R < 0 ? '<div class="callout tip"><strong>Good plan, losing outcome.</strong> That\'s normal. Good setups still fail 40% or more of the time. Your edge comes from repeating good plans.</div>' : ''}
+    ${!CD.good && r.R > 0 ? '<div class="callout warn"><strong>Made money, but the plan broke the rules.</strong> Lucky wins build bad habits. Judge the process, not the outcome.</div>' : ''}
+  </div>`;
+}
+
+// ============================================================
+// TRADE JOURNAL — log trades, auto-calculate R and stats
+// ============================================================
+let J = [];
+try { J = JSON.parse(localStorage.getItem('ta-journal') || '[]'); } catch (e) {}
+function saveJ() { try { localStorage.setItem('ta-journal', JSON.stringify(J)); } catch (e) {} }
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+J.forEach(t => { if (!t.id) t.id = newId(); });
+function tradeCalc(t) {
+  const sgn = t.side === 'short' ? -1 : 1, risk = Math.abs(t.entry - t.stop);
+  const open = !(t.exit > 0);
+  const R = !open && risk ? sgn * (t.exit - t.entry) / risk : null;
+  const pl = !open ? sgn * (t.exit - t.entry) * t.shares : null;
+  return { risk, riskD: risk * t.shares, R, pl, open };
+}
+function viewJournal() {
+  const closed = J.map(t => Object.assign({}, t, tradeCalc(t))).filter(t => !t.open);
+  const wins = closed.filter(t => t.R > 0), losses = closed.filter(t => t.R <= 0);
+  const avg = a => a.length ? a.reduce((s, t) => s + t.R, 0) / a.length : 0;
+  const wr = closed.length ? wins.length / closed.length : 0;
+  const exp = wr * avg(wins) + (1 - wr) * avg(losses);
+  const totalPL = closed.reduce((s, t) => s + t.pl, 0);
+  const sumR = a => a.reduce((s, t) => s + t.R, 0);
+  const ruleY = closed.filter(t => t.plan === 'yes'), ruleN = closed.filter(t => t.plan === 'no');
+  const bySetup = {}; closed.forEach(t => { const k = t.setup || '(none)'; (bySetup[k] = bySetup[k] || []).push(t); });
+  const money = v => (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString(undefined, { maximumFractionDigits: 2 });
+  const fmtR = v => (v > 0 ? '+' : '') + v.toFixed(2) + 'R';
+  const today = new Date().toISOString().slice(0, 10);
+  const setups = ['Bull flag breakout', 'Pullback to MA', 'Base breakout', 'Breakout retest', 'Opening range breakout', 'VWAP pullback', 'Other'];
+  $app.innerHTML = `<h1>Trade Journal</h1>
+    <p class="sub">Log every paper or live trade. The journal works out your R-multiples, win rate and expectancy automatically. It's saved in this browser only.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">${closed.length}</div><div class="l">Closed trades${J.length > closed.length ? ` (+${J.length - closed.length} open)` : ''}</div></div>
+      <div class="stat"><div class="n">${Math.round(wr * 100)}%</div><div class="l">Win rate</div></div>
+      <div class="stat"><div class="n" style="font-size:20px">${fmtR(avg(wins))} / ${fmtR(avg(losses))}</div><div class="l">Avg win / avg loss</div></div>
+      <div class="stat"><div class="n" style="color:${exp >= 0 ? 'var(--green)' : 'var(--red)'}">${fmtR(exp)}</div><div class="l">Expectancy per trade</div></div>
+      <div class="stat"><div class="n" style="color:${totalPL >= 0 ? 'var(--green)' : 'var(--red)'}">${money(totalPL)}</div><div class="l">Total P/L</div></div>
+    </div>
+    ${closed.length && closed.length < 30 ? `<div class="callout"><strong>Small sample.</strong> ${closed.length} trades isn't enough to judge an edge yet. Aim for 50+ trades on the same setup.</div>` : ''}
+    ${ruleN.length ? `<div class="callout warn"><strong>Mistake tax:</strong> trades where you broke your plan total <strong>${fmtR(sumR(ruleN))}</strong> over ${ruleN.length} trade(s). Trades where you followed it total <strong>${fmtR(sumR(ruleY))}</strong> over ${ruleY.length}.</div>` : ''}
+    <div class="panel" style="margin-bottom:18px">
+      <h3 style="margin-top:0">Log a trade</h3>
+      <form class="form" id="jform">
+        <div class="field"><label>Date</label><input name="date" type="date" value="${today}" required></div>
+        <div class="field"><label>Ticker</label><input name="ticker" required placeholder="e.g. SPY" style="text-transform:uppercase"></div>
+        <div class="field"><label>Side</label><select name="side"><option value="long">Long</option><option value="short">Short</option></select></div>
+        <div class="field"><label>Setup</label><select name="setup">${setups.map(s => `<option>${s}</option>`).join('')}</select></div>
+        <div class="field"><label>Entry $</label><input name="entry" type="number" step="0.01" required></div>
+        <div class="field"><label>Stop $</label><input name="stop" type="number" step="0.01" required></div>
+        <div class="field"><label>Target $</label><input name="target" type="number" step="0.01"></div>
+        <div class="field"><label>Shares</label><input name="shares" type="number" step="1" required></div>
+        <div class="field"><label>Exit $ (blank if still open)</label><input name="exit" type="number" step="0.01"></div>
+        <div class="field"><label>Followed my plan?</label><select name="plan"><option value="yes">Yes</option><option value="no">No</option></select></div>
+        <div class="field"><label>Paper or live</label><select name="mode"><option value="paper">Paper</option><option value="live">Live</option></select></div>
+        <div class="field" style="grid-column:1/-1"><label>Notes / emotions / lesson</label><input name="notes" placeholder="e.g. waited for the trigger; exited half too early"></div>
+        <div style="grid-column:1/-1" class="row"><button class="btn" type="submit">Add trade</button><span id="jmsg" class="warn-text"></span></div>
+      </form>
+    </div>
+    ${Object.keys(bySetup).length ? `<div class="panel" style="margin-bottom:18px"><h3 style="margin-top:0">By setup</h3>
+      <div class="table-wrap lesson"><table><thead><tr><th>Setup</th><th>Trades</th><th>Win rate</th><th>Total R</th><th>Expectancy</th></tr></thead><tbody>
+      ${Object.entries(bySetup).map(([k, a]) => { const w = a.filter(t => t.R > 0).length; return `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${pct(w, a.length)}%</td><td>${fmtR(sumR(a))}</td><td>${fmtR(sumR(a) / a.length)}</td></tr>`; }).join('')}
+      </tbody></table></div></div>` : ''}
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Trades</h3>
+        ${J.length ? `<button class="btn secondary" onclick="exportJ(this)">Copy as CSV</button>` : ''}</div>
+      ${J.length ? `<div class="table-wrap lesson" style="margin-top:12px"><table><thead><tr><th>Date</th><th>Ticker</th><th>Side</th><th>Setup</th><th>Entry / Stop / Exit</th><th>Risk</th><th>Result</th><th>Plan</th><th></th></tr></thead><tbody>
+        ${J.map((t, i) => ({ t, i, c: tradeCalc(t) })).reverse().map(({ t, i, c }) => `<tr>
+          <td>${esc(t.date)}</td><td><strong>${esc(t.ticker)}</strong><br><span class="pill">${t.mode}</span></td><td>${t.side}</td><td>${esc(t.setup)}</td>
+          <td>${t.entry} / ${t.stop} / ${c.open ? '<em>open</em>' : t.exit}</td><td>${money(c.riskD)}</td>
+          <td>${c.open ? (`<span class="row" style="gap:4px;flex-wrap:nowrap"><input id="jx${i}" type="number" step="0.01" placeholder="Exit $" style="width:84px;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--text)"><button class="btn secondary" style="padding:4px 10px" onclick="closeJ(${i})">Close</button></span>`)
+              : `<strong style="color:${c.R > 0 ? 'var(--green)' : 'var(--red)'}">${fmtR(c.R)}</strong><br>${money(c.pl)}`}</td>
+          <td>${t.plan === 'yes' ? '✓' : '<span class="warn-text">✗</span>'}</td>
+          <td>${COACH ? `<button class="btn-ghost" title="Ask the coach to review this trade" onclick="reviewTrade(${i}, this)">Review</button>` : ''}<button class="btn-ghost" title="Delete" onclick="delJ(${i}, this)">✕</button></td></tr>
+          <tr hidden><td colspan="9"><div class="hand" style="font-size:20px;color:var(--accent)">Coach's review</div><div id="jrev${i}" class="coach-out"></div></td></tr>
+          ${t.notes ? `<tr><td colspan="9" style="color:var(--muted);font-size:14px;border-top:0">↳ ${esc(t.notes)}</td></tr>` : ''}`).join('')}
+      </tbody></table></div>` : '<p class="empty">No trades logged yet. Start with your paper trades.</p>'}
+    </div>`;
+  document.getElementById('jform').onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target), t = {};
+    f.forEach((v, k) => t[k] = v);
+    ['entry', 'stop', 'target', 'shares', 'exit'].forEach(k => t[k] = parseFloat(t[k]) || 0);
+    t.ticker = t.ticker.toUpperCase().trim();
+    const msg = document.getElementById('jmsg');
+    if (t.side === 'long' && t.stop >= t.entry) return msg.textContent = 'For a long, the stop must be below the entry.';
+    if (t.side === 'short' && t.stop <= t.entry) return msg.textContent = 'For a short, the stop must be above the entry.';
+    t.id = newId(); J.push(t); saveJ(); cloudSetTrade(t); bumpStreak(); checkBadges(); viewJournal();
+  };
+}
+function closeJ(i) {
+  const v = parseFloat(document.getElementById('jx' + i).value);
+  if (v > 0) { J[i].exit = v; saveJ(); cloudSetTrade(J[i]); viewJournal(); }
+}
+function delJ(i, el) {
+  if (!el.dataset.armed) { el.dataset.armed = 1; el.textContent = 'Delete?'; el.style.color = 'var(--red)'; return; }
+  const gone = J.splice(i, 1)[0]; saveJ(); cloudDelTrade(gone); viewJournal();
+}
+function exportJ(btn) {
+  const cols = ['date', 'ticker', 'side', 'setup', 'mode', 'entry', 'stop', 'target', 'shares', 'exit', 'plan', 'notes'];
+  const rows = [cols.concat(['R', 'PL']).join(',')].concat(J.map(t => {
+    const c = tradeCalc(t);
+    return cols.map(k => `"${String(t[k] ?? '').replace(/"/g, '""')}"`).concat([c.R === null ? '' : c.R.toFixed(2), c.pl === null ? '' : c.pl.toFixed(2)]).join(',');
+  }));
+  const csv = rows.join('\n');
+  const showBox = () => {
+    let box = document.getElementById('jcsv');
+    if (!box) { box = document.createElement('textarea'); box.id = 'jcsv'; box.rows = 6; box.style.cssText = 'width:100%;margin-top:10px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:13px monospace'; btn.closest('.panel').appendChild(box); }
+    box.value = csv; box.select();
+  };
+  try {
+    navigator.clipboard.writeText(csv).then(() => { btn.textContent = 'Copied. Paste into Excel or Sheets'; }, showBox);
+  } catch (e) { showBox(); }
+}
+
+// ============================================================
+// BADGES & CERTIFICATE
+// ============================================================
+const BADGES = [
+  { id: 'first', name: 'First step', desc: 'Finish your first lesson', test: () => Object.keys(S.done).length >= 1 },
+  ...MODULES.map(m => ({ id: 'mod' + m.number, name: `Module ${m.number} done`, desc: m.title, test: () => m.topics.every(t => S.done[t.id]) })),
+  { id: 'ace', name: 'Perfect score', desc: 'Get 100% on a lesson quiz', test: () => Object.values(S.best).some(v => v === 100) },
+  { id: 'q100', name: '100 questions', desc: 'Answer 100 practice questions', test: () => Object.values(S.ans).reduce((s, a) => s + a.r + a.w, 0) >= 100 },
+  { id: 'streak7', name: 'Seven days straight', desc: 'Study 7 days in a row', test: () => (S.streak.count || 0) >= 7 },
+  { id: 'charts10', name: 'Chart reader', desc: 'Play 10 chart drills', test: () => ((S.chart || {}).n || 0) + ((S.chartReal || {}).n || 0) >= 10 },
+  { id: 'real10', name: 'Real tape', desc: 'Play 10 real-chart replays', test: () => ((S.chartReal || {}).n || 0) >= 10 },
+  { id: 'journal10', name: 'Keeps a journal', desc: 'Log 10 trades in the journal', test: () => J.length >= 10 },
+  { id: 'plan', name: 'Has a plan', desc: 'Fill in 10 sections of your trading plan', test: () => planFilled() >= 10 },
+  { id: 'listen', name: 'Good listener', desc: 'Listen to 5 lessons all the way through', test: () => (S.listened || []).length >= 5 },
+  { id: 'grad', name: 'Graduate', desc: 'Score 80%+ on the skills assessment', test: () => S.exams.some(e => e.score >= 80 && e.n >= 40) }
+];
+function checkBadges() {
+  S.badges = S.badges || {};
+  const fresh = BADGES.filter(b => !S.badges[b.id] && b.test());
+  if (!fresh.length) return;
+  fresh.forEach(b => S.badges[b.id] = today());
+  save();
+  toast(`Badge earned: ${fresh.map(b => b.name).join(', ')}`);
+}
+function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg; el.className = 'show';
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', 4200);
+}
+function badgeIcon(b, on) {
+  return `<span class="badge ${on ? 'on' : ''}" title="${esc(b.name)}: ${esc(b.desc)}">${b.id === 'grad' ? '★' : b.id.startsWith('mod') ? b.id.slice(3) : '●'}</span>`;
+}
+function renderBadgeStrip() {
+  const el = document.getElementById('badgeStrip'); if (!el) return;
+  const got = BADGES.filter(b => (S.badges || {})[b.id]).length;
+  el.innerHTML = `<div class="label" style="margin-top:16px">Badges <a style="cursor:pointer;font-weight:400" onclick="go('#/badges')">${got} of ${BADGES.length} · see all</a></div>
+    <div class="badge-row">${BADGES.map(b => badgeIcon(b, (S.badges || {})[b.id])).join('')}</div>`;
+}
+function viewBadges() {
+  S.badges = S.badges || {};
+  const best = S.exams.filter(e => e.n >= 40).reduce((m, e) => Math.max(m, e.score), 0);
+  const grad = S.badges.grad;
+  $app.innerHTML = `<h1>Badges & certificate</h1>
+    <p class="sub">Earned by doing the work: finishing lessons, practicing, and keeping a journal. The certificate unlocks at 80% or higher on the skills assessment.</p>
+    <div class="badge-grid">${BADGES.map(b => `<div class="panel badge-card ${S.badges[b.id] ? '' : 'locked'}">
+      ${badgeIcon(b, S.badges[b.id])}<div><strong>${esc(b.name)}</strong><div class="study-tip">${esc(b.desc)}</div>
+      <div class="study-tip">${S.badges[b.id] ? 'Earned ' + esc(S.badges[b.id]) : 'Not yet'}</div></div></div>`).join('')}</div>
+    <h2>Certificate of completion</h2>
+    ${grad ? `<div class="field" style="max-width:340px;margin-bottom:12px"><label for="certName">Name on the certificate</label>
+        <input id="certName" value="${esc(S.certName || '')}" placeholder="Your name" maxlength="60"></div>
+      <div class="cert" id="cert"></div>
+      <p class="note">To keep a copy, take a screenshot of the certificate.</p>`
+    : `<div class="panel"><p style="margin:0">Your best skills assessment so far: <strong>${best ? best + '%' : 'not taken yet'}</strong>. Score 80% or higher to unlock your certificate.</p>
+      <div class="row" style="margin-top:12px"><button class="btn" onclick="go('#/exam')">Go to the assessment</button></div></div>`}`;
+  if (grad) {
+    const draw = () => {
+      document.getElementById('cert').innerHTML = `<div class="cert-in">
+        <div class="hand" style="font-size:26px;color:var(--accent)">Trading Academy</div>
+        <div class="cert-t">Certificate of Completion</div>
+        <div class="study-tip">This certifies that</div>
+        <div class="cert-name">${esc(S.certName || 'Your Name')}</div>
+        <div class="study-tip">completed all ${MODULES.length} modules of the Swing & Day Trading course and passed the skills assessment with a score of <strong>${best}%</strong>.</div>
+        <div class="cert-foot"><span>Earned ${esc(grad)}</span><span>${BADGES.filter(b => S.badges[b.id]).length} badges</span></div></div>`;
+    };
+    draw();
+    document.getElementById('certName').oninput = e => { S.certName = e.target.value.slice(0, 60); draw(); clearTimeout(viewBadges.t); viewBadges.t = setTimeout(save, 800); };
+  }
+}
+
+// ============================================================
+// TRADING PLAN BUILDER
+// ============================================================
+const PLAN_FIELDS = [
+  ['goal', 'Why I trade and my goal for the next 3 months', 'A process goal, not a dollar goal. Example: "Follow my plan on 95% of trades for 3 months."', 'text'],
+  ['style', 'My style', '', 'select:Swing trading|Day trading|Both, swing first'],
+  ['hours', 'When I trade', 'Example: "Evenings 8–9 p.m. for planning; orders run during the day."', 'text'],
+  ['capital', 'Account size and money I can afford to lose', 'Only risk capital. Never bill money or emergency savings.', 'text'],
+  ['market', 'Market filter', 'Example: "New longs only when SPY is above its rising 50-day and fewer than 5 distribution days."', 'text'],
+  ['universe', 'What I trade', 'Example: "Stocks over $10, average volume 1M+, Stage 2 only, no earnings within 5 days."', 'text'],
+  ['setups', 'My setups (pick one or two)', '', 'multi:Bull flag breakout|Pullback to the 10/20 EMA|Base breakout|Breakout retest|VCP|Episodic pivot|Opening range breakout|VWAP pullback'],
+  ['entry', 'Entry rules', 'Example: "Buy stop just above the trigger. Skip if it gaps more than 1% past it."', 'text'],
+  ['stop', 'Stop rules', 'Example: "Below the setup low, 0.5 to 2 ATR away, never more than 8% below entry. Never widened."', 'text'],
+  ['risk', 'Risk per trade (% of account)', 'Most beginners: 0.5% to 1%.', 'number'],
+  ['heat', 'Max total open risk (% of account)', 'Many swing traders cap this around 5%.', 'number'],
+  ['exits', 'Exit rules', 'Example: "Sell half at 2R, trail the rest with a close below the 10-day. 8-day time stop."', 'text'],
+  ['limits', 'Loss limits', 'Example: "Stop after −3R in a day or −5% in a week. Cut size in half after a 10% drawdown."', 'text'],
+  ['routine', 'My routine', 'Example: "Sunday watchlist. Nightly order check. Friday journal review."', 'text'],
+  ['rules', 'Personal rules I will not break', 'Example: "No trading when tired or angry. No averaging down. No tips from social media."', 'text']
+];
+function planFilled() { const p = S.plan || {}; return PLAN_FIELDS.filter(([k]) => p[k] && String(p[k]).trim() && String(p[k]) !== '[]').length; }
+function viewPlan() {
+  S.plan = S.plan || {};
+  const p = S.plan;
+  const field = ([k, label, hint, type]) => {
+    let ctl;
+    if (type.startsWith('select:')) ctl = `<select id="pl-${k}" data-k="${k}"><option value="">Choose…</option>${type.slice(7).split('|').map(o => `<option ${p[k] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+    else if (type.startsWith('multi:')) { const cur = p[k] ? JSON.parse(p[k]) : []; ctl = `<div class="chips" data-k="${k}">${type.slice(6).split('|').map(o => `<label class="chip"><input type="checkbox" value="${o}" ${cur.includes(o) ? 'checked' : ''}> ${o}</label>`).join('')}</div>`; }
+    else if (type === 'number') ctl = `<input id="pl-${k}" data-k="${k}" type="number" step="0.25" min="0" value="${esc(p[k] || '')}" style="max-width:140px">`;
+    else ctl = `<textarea id="pl-${k}" data-k="${k}" rows="2" placeholder="${esc(hint)}">${esc(p[k] || '')}</textarea>`;
+    return `<div class="plan-field"><label for="pl-${k}">${label}</label>${type !== 'text' && hint ? `<div class="study-tip" style="margin-bottom:6px">${esc(hint)}</div>` : ''}${ctl}</div>`;
+  };
+  $app.innerHTML = `<h1>My trading plan</h1>
+    <p class="sub">Your rulebook, written while you're calm, so you don't have to make decisions with money on the line. It saves as you type. The examples come straight from the lessons.</p>
+    <div class="row" style="margin-bottom:16px"><span class="pill" id="planCount">${planFilled()} of ${PLAN_FIELDS.length} sections</span>
+      <button class="btn secondary" onclick="showPlanSheet()">View as one page</button></div>
+    <div class="panel plan-form">${PLAN_FIELDS.map(field).join('')}</div>
+    <div id="planSheet"></div>`;
+  let t;
+  const store = () => { clearTimeout(t); t = setTimeout(() => { save(); checkBadges(); }, 700); document.getElementById('planCount').textContent = `${planFilled()} of ${PLAN_FIELDS.length} sections`; };
+  document.querySelectorAll('.plan-form [data-k]').forEach(el => {
+    if (el.classList.contains('chips')) el.addEventListener('change', () => { S.plan[el.dataset.k] = JSON.stringify([...el.querySelectorAll('input:checked')].map(i => i.value)); store(); });
+    else el.addEventListener('input', () => { S.plan[el.dataset.k] = el.value; store(); });
+  });
+}
+function showPlanSheet() {
+  const p = S.plan || {}, val = k => { const v = p[k]; if (!v) return '<em style="color:var(--muted)">not written yet</em>'; try { const a = JSON.parse(v); if (Array.isArray(a)) return a.map(esc).join(', ') || '<em style="color:var(--muted)">none picked</em>'; } catch (e) {} return esc(v) + (k === 'risk' || k === 'heat' ? '%' : ''); };
+  document.getElementById('planSheet').innerHTML = `<div class="plan-sheet">
+    <div class="hand" style="font-size:28px;color:var(--accent)">My trading plan</div>
+    <div class="study-tip" style="margin-bottom:14px">Read it before every session. Change it on weekends, not during the trading day.</div>
+    ${PLAN_FIELDS.map(([k, label]) => `<div class="ps-row"><div class="ps-k">${label}</div><div>${val(k)}</div></div>`).join('')}</div>`;
+  document.getElementById('planSheet').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ============================================================
+// AUDIO LESSONS — read the lesson aloud, then offer the quiz
+// Uses the Claude voice where available (online copy), else the browser's own voice.
+// ============================================================
+const AUDIO = { tts: null, speaking: false, rate: 1, ready: false };
+(async () => { try { if (window.claude && claude.use) { AUDIO.tts = await claude.use('tts'); } } catch (e) {} AUDIO.ready = true; })();
+try { AUDIO.rate = parseFloat(localStorage.getItem('ta-rate')) || 1; } catch (e) {}
+function lessonLines(art) {
+  const lines = [], nodes = [];
+  art.querySelectorAll(':scope > h2, :scope > h3, :scope > p, :scope > ul > li, :scope > ol > li, :scope > .callout, :scope > .table-wrap, :scope > .figure').forEach(el => {
+    let text;
+    if (el.classList.contains('figure')) { const cap = el.querySelector('.cap'); text = cap ? 'On the chart: ' + cap.textContent : ''; }
+    else if (el.classList.contains('table-wrap')) {
+      const heads = [...el.querySelectorAll('th')].map(th => th.textContent.trim());
+      text = [...el.querySelectorAll('tbody tr')].map(tr => [...tr.children].map((td, i) => (i && heads[i] ? heads[i] + ': ' : '') + td.textContent.trim()).join('. ')).join('. ');
+    } else text = el.textContent.replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    for (let i = 0; i < text.length; i += 1900) { lines.push({ text: text.slice(i, i + 1900), id: 'l' + lines.length }); nodes.push(el); }
+  });
+  return { lines, nodes };
+}
+function lessonExtras(m, t) {
+  const tools = document.getElementById('lessonTools'); if (!tools) return;
+  const canSpeak = AUDIO.tts || ('speechSynthesis' in window);
+  tools.innerHTML = canSpeak ? `<div class="listen">
+    <button class="btn secondary" id="listenBtn">▶ Listen to this lesson</button>
+    <label class="study-tip">Speed <select id="rateSel">${[0.8, 1, 1.15, 1.3, 1.5].map(r => `<option value="${r}" ${r === AUDIO.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>
+    <span class="study-tip" id="listenState">Headphones in, then take the quiz when it's done.</span></div>` : '';
+  if (canSpeak) {
+    document.getElementById('listenBtn').onclick = () => AUDIO.speaking ? stopListening() : startListening(m, t);
+    document.getElementById('rateSel').onchange = e => { AUDIO.rate = parseFloat(e.target.value); try { localStorage.setItem('ta-rate', AUDIO.rate); } catch (er) {} if (AUDIO.tts && AUDIO.tts.setRate) AUDIO.tts.setRate(AUDIO.rate); };
+  }
+  coachBox(m, t);
+}
+function markReading(nodes, i) { document.querySelectorAll('.reading').forEach(n => n.classList.remove('reading')); const n = nodes[i]; if (n) { n.classList.add('reading'); n.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+function setListenUI(on, msg) {
+  AUDIO.speaking = on;
+  const b = document.getElementById('listenBtn'), s = document.getElementById('listenState');
+  if (b) b.textContent = on ? '■ Stop' : '▶ Listen to this lesson';
+  if (s && msg) s.innerHTML = msg;
+}
+function finishedListening(m, t) {
+  document.querySelectorAll('.reading').forEach(n => n.classList.remove('reading'));
+  S.listened = S.listened || []; if (!S.listened.includes(t.id)) { S.listened.push(t.id); save(); checkBadges(); }
+  setListenUI(false, `Done. <a style="cursor:pointer" onclick="go('#/quiz/t/${m.number}/${t.id}')">Take the quiz on what you just heard →</a>`);
+}
+async function startListening(m, t) {
+  const { lines, nodes } = lessonLines(document.getElementById('lesson'));
+  if (!lines.length) return;
+  lines.unshift({ text: t.title + '.', id: 'title' }); nodes.unshift(null);
+  setListenUI(true, 'Reading…');
+  if (AUDIO.tts) {
+    const off = AUDIO.tts.onLine ? AUDIO.tts.onLine(({ line }) => markReading(nodes, line)) : null;
+    try { await AUDIO.tts.speak(lines, { rate: AUDIO.rate, language: 'en' }); if (off) off(); finishedListening(m, t); }
+    catch (e) { if (off) off(); document.querySelectorAll('.reading').forEach(n => n.classList.remove('reading')); setListenUI(false, e && e.code === 'rate_limited' ? 'Voice is busy for now. Try again in a few minutes.' : e && e.code === 'not_granted' ? 'Reading aloud is turned off for this page.' : 'Stopped.'); }
+    return;
+  }
+  // browser voice fallback (offline copy)
+  const synth = window.speechSynthesis; synth.cancel();
+  lines.forEach((ln, i) => {
+    const u = new SpeechSynthesisUtterance(ln.text); u.rate = AUDIO.rate; u.lang = 'en-US';
+    u.onstart = () => markReading(nodes, i);
+    if (i === lines.length - 1) u.onend = () => { if (AUDIO.speaking) finishedListening(m, t); };
+    synth.speak(u);
+  });
+}
+function stopListening() {
+  AUDIO.speaking = false;
+  if (AUDIO.tts) AUDIO.tts.stop().catch(() => {}); else if (window.speechSynthesis) speechSynthesis.cancel();
+  document.querySelectorAll('.reading').forEach(n => n.classList.remove('reading'));
+  setListenUI(false, 'Stopped.');
+}
+
+// ============================================================
+// ASK THE COACH — Claude answers questions about the lesson or reviews a journal trade
+// Online copy only; hidden where Claude isn't available.
+// ============================================================
+let COACH = null;
+(async () => { try { if (window.claude && claude.use) COACH = await claude.use('sample'); } catch (e) {} if (COACH) { const h = location.hash; if (/^#\/(l|journal)/.test(h) && !document.querySelector('.q-stem')) route(); } })();
+const COACH_RULES = `You are the coach inside "Trading Academy", an educational swing and day trading course.
+Rules: Plain, friendly English, like a patient mentor talking to a beginner. Keep answers under 180 words unless asked for more.
+Teach concepts and risk management. Never tell the student to buy or sell a specific stock, never predict prices, and never promise returns.
+If a question needs personal financial, tax or legal advice, say to ask a licensed professional. Base your answer on the lesson text when it applies.
+Use short paragraphs or a short list. No markdown headings.`;
+function plainFrom(md) { return md.replace(/<[^>]+>/g, ' ').replace(/[#*>|`]/g, '').replace(/\[!(\w+)\]/g, '').replace(/\s+/g, ' ').slice(0, 9000); }
+function coachBox(m, t) {
+  const box = document.getElementById('coachBox'); if (!box) return;
+  if (!COACH) { box.innerHTML = ''; return; }
+  const chips = ['Explain this more simply', 'Give me a real-world example', 'What do beginners get wrong here?', 'Quiz me with one question'];
+  box.innerHTML = `<div class="panel coach">
+    <div class="hand" style="font-size:24px;color:var(--accent)">Ask the coach</div>
+    <div class="study-tip" style="margin-bottom:10px">Stuck on something in this lesson? Ask in your own words.</div>
+    <div class="row" style="margin-bottom:10px">${chips.map(c => `<button class="btn secondary chipbtn" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <form id="coachForm" class="row"><input id="coachQ" placeholder="Type a question about ${esc(t.title)}" style="flex:1;min-width:200px" maxlength="500"><button class="btn" type="submit">Ask</button></form>
+    <div id="coachOut" class="coach-out" aria-live="polite"></div></div>`;
+  const ask = q => askCoach(`${COACH_RULES}\n\nLESSON: "${t.title}" (Module ${m.number}: ${m.title})\n${plainFrom(t.content)}\n\nSTUDENT'S QUESTION: ${q}`, document.getElementById('coachOut'));
+  box.querySelectorAll('.chipbtn').forEach(b => b.onclick = () => ask(b.dataset.q));
+  document.getElementById('coachForm').onsubmit = e => { e.preventDefault(); const q = document.getElementById('coachQ').value.trim(); if (q) ask(q); };
+}
+let coachCtl = null;
+async function askCoach(prompt, out) {
+  if (!COACH || !out) return;
+  if (coachCtl) coachCtl.abort();
+  coachCtl = new AbortController();
+  out.textContent = 'Thinking…'; out.classList.add('on');
+  try {
+    const r = await COACH(prompt, { signal: coachCtl.signal, cache: false, onText: ({ text }) => { out.textContent = text; } });
+    out.textContent = r.text;
+  } catch (e) {
+    if (e && e.code === 'aborted') return;
+    out.textContent = e && e.code === 'rate_limited' ? 'The coach needs a short break. Try again in a minute.' : e && e.code === 'not_granted' ? 'The coach is turned off for this page.' : "The coach couldn't answer just now. Try again.";
+  }
+}
+function reviewTrade(i, btn) {
+  const t = J[i], c = tradeCalc(t), out = document.getElementById('jrev' + i);
+  if (!out) return;
+  out.closest('tr').hidden = false;
+  askCoach(`${COACH_RULES}\n\nReview this trade from the student's journal. Judge the PROCESS (plan, stop placement, reward-to-risk, following rules), not just the result. Give 2 things done well and 1-2 things to improve, then one sentence of encouragement.
+Trade: ${t.side} ${t.ticker} on ${t.date}, setup "${t.setup}", ${t.mode} trade. Entry ${t.entry}, stop ${t.stop}, target ${t.target || 'none set'}, shares ${t.shares}, exit ${c.open ? 'still open' : t.exit}.
+Risk per share ${c.risk.toFixed(2)} (total ${c.riskD.toFixed(2)}). ${c.open ? '' : 'Result ' + c.R.toFixed(2) + 'R.'} Planned reward:risk ${t.target ? (Math.abs(t.target - t.entry) / c.risk).toFixed(2) + 'R' : 'n/a'}.
+Followed plan: ${t.plan}. Student notes: "${(t.notes || '').slice(0, 400)}".`, out);
+}
+
+// ============================================================
+// CLOUD SYNC — online copy only. Saves progress + journal to the viewer's
+// private space (data/users/<id>/) so phone and computer share them.
+// On the local file there is no window.claude, so everything stays in the browser.
+// ============================================================
+const CLOUD = { db: null, uid: null, ready: false, busy: false, again: false };
+function setSync(text, ok) { const el = document.getElementById('syncPill'); if (el) { el.textContent = text; el.classList.toggle('good', !!ok); } }
+// Combine two progress records so nothing done on either device is lost
+function mergeProgress(a, b) {
+  const out = Object.assign({}, a, b);
+  out.done = Object.assign({}, a.done, b.done);
+  out.best = {}; new Set([...Object.keys(a.best || {}), ...Object.keys(b.best || {})]).forEach(k => out.best[k] = Math.max((a.best || {})[k] || 0, (b.best || {})[k] || 0));
+  out.ans = {}; new Set([...Object.keys(a.ans || {}), ...Object.keys(b.ans || {})]).forEach(k => {
+    const x = (a.ans || {})[k], y = (b.ans || {})[k];
+    out.ans[k] = !x ? y : !y ? x : (x.r + x.w >= y.r + y.w ? x : y);
+  });
+  const seen = new Set(); out.exams = [...(a.exams || []), ...(b.exams || [])].filter(e => { const k = e.date + '|' + e.score + '|' + e.n; if (seen.has(k)) return false; seen.add(k); return true; });
+  const sa = a.streak || {}, sb = b.streak || {};
+  out.streak = (sa.last || '') > (sb.last || '') ? sa : (sb.last || '') > (sa.last || '') ? sb : (sa.count || 0) >= (sb.count || 0) ? sa : sb;
+  const ca = a.chart || { n: 0 }, cb = b.chart || { n: 0 }; out.chart = ca.n >= cb.n ? ca : cb;
+  const ra = a.chartReal || { n: 0 }, rb = b.chartReal || { n: 0 }; out.chartReal = ra.n >= rb.n ? ra : rb;
+  out.badges = Object.assign({}, a.badges, b.badges);
+  out.listened = [...new Set([...(a.listened || []), ...(b.listened || [])])];
+  out.plan = Object.assign({}, a.plan); Object.entries(b.plan || {}).forEach(([k, v]) => { if (v && String(v).trim()) out.plan[k] = v; });
+  out.certName = b.certName || a.certName || '';
+  out.updated = Math.max(a.updated || 0, b.updated || 0);
+  return out;
+}
+let cloudTimer;
+function cloudSaveProgress() {
+  if (!CLOUD.ready) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(async () => {
+    if (CLOUD.busy) { CLOUD.again = true; return; }
+    CLOUD.busy = true; setSync('Saving…', true);
+    try { await CLOUD.db.doc(`data/users/${CLOUD.uid}/progress`).set(JSON.parse(JSON.stringify(Object.assign({}, S, { calc: CALC })))); setSync('Synced', true); }
+    catch (e) { setSync('Not synced. Saved on this device', false); }
+    CLOUD.busy = false;
+    if (CLOUD.again) { CLOUD.again = false; cloudSaveProgress(); }
+  }, 1200);
+}
+const tradeCol = () => CLOUD.db.collection(`data/users/${CLOUD.uid}/lists/journal`);
+async function cloudSetTrade(t) { if (!CLOUD.ready) return; try { await tradeCol().doc(t.id).set(JSON.parse(JSON.stringify(t))); setSync('Synced', true); } catch (e) { setSync('Not synced. Saved on this device', false); } }
+async function cloudDelTrade(t) { if (!CLOUD.ready || !t) return; try { await tradeCol().doc(t.id).delete(); } catch (e) {} }
+async function cloudInit() {
+  if (!window.claude || !window.claude.use) return;
+  setSync('Connecting…', false);
+  const giveUp = setTimeout(() => { if (!CLOUD.ready) setSync('This device only', false); }, 15000);
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const uid = user && await user.id();
+    if (!db || !uid) { clearTimeout(giveUp); setSync('This device only', false); return; }
+    CLOUD.db = db; CLOUD.uid = uid;
+    const [psnap, jsnap] = await Promise.all([db.doc(`data/users/${uid}/progress`).get(), tradeCol().get()]);
+    clearTimeout(giveUp);
+    if (psnap.metadata.fromCache || jsnap.metadata.fromCache) { setSync('Offline. Saved on this device', false); return; }
+    // progress
+    const remote = psnap.exists ? JSON.parse(JSON.stringify(psnap.data())) : null;
+    const hadLocal = Object.keys(S.ans).length || Object.keys(S.done).length || S.exams.length;
+    if (remote) {
+      if (remote.calc) { CALC = Object.assign(CALC, remote.calc); try { localStorage.setItem('ta-calc', JSON.stringify(CALC)); } catch (e) {} }
+      delete remote.calc;
+      S = mergeProgress(Object.assign({ done: {}, ans: {}, best: {}, streak: { last: '', count: 0 }, exams: [] }, remote), S);
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    }
+    // journal: remote trades plus any trades only on this device
+    const remoteTrades = jsnap.docs.map(d => JSON.parse(JSON.stringify(d.data())));
+    const ids = new Set(remoteTrades.map(t => t.id));
+    const localOnly = J.filter(t => !ids.has(t.id));
+    J = remoteTrades.concat(localOnly).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.id || '').localeCompare(b.id || ''));
+    saveJ();
+    CLOUD.ready = true; setSync('Synced', true);
+    for (const t of localOnly) await cloudSetTrade(t);
+    if (hadLocal || remote) cloudSaveProgress();
+    // refresh the screen with synced data, unless a quiz, drill chart or form is in progress
+    if (!document.querySelector('.q-stem, #cdsvg') && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) route();
+  } catch (e) { clearTimeout(giveUp); setSync('This device only', false); }
+}
+
+// ============================================================
+// DESKTOP WIDGET — only inside the installed Claude desktop app.
+// "Widget" shrinks the app to a small frameless card (progress, next lesson,
+// a flashcard, tip of the day). Changing window options reloads the page, so
+// the mode lives in localStorage and the options are applied once on load.
+// ============================================================
+const DESK = { api: null, widget: false, pin: false };
+try { DESK.widget = localStorage.getItem('ta-widget') === '1'; DESK.pin = localStorage.getItem('ta-pin') === '1'; } catch (e) {}
+let WG_CARD = null, WG_FLIP = false;
+function deskOptions() {
+  return DESK.widget ? Object.assign({ frame: false, dragHeight: 0, resizable: true, minWidth: 280, minHeight: 320, backgroundColor: '#090d14' }, DESK.pin ? { alwaysOnTop: true } : {}) : {};
+}
+function deskSwitch(widget, pin, hash) {
+  try {
+    localStorage.setItem('ta-widget', widget ? '1' : '0'); localStorage.setItem('ta-pin', pin ? '1' : '0');
+    if (widget !== DESK.widget) localStorage.setItem('ta-place', widget ? 'widget' : 'full');
+    if (hash) localStorage.setItem('ta-next', hash);
+  } catch (e) {}
+  DESK.widget = widget; DESK.pin = pin;
+  DESK.api.window.setOptions(deskOptions()).then(r => { if (!r.reloading) location.reload(); }).catch(() => location.reload());
+}
+async function deskInit() {
+  if (!window.claude || !claude.use) return;
+  const d = await claude.use('desktop').catch(() => null);
+  if (!d) return;
+  if (!d.window) {
+    // In a browser or the Claude app's artifact panel: offer to install as an app
+    const st = await d.install.state().catch(() => 'unavailable');
+    if (st !== 'available' && !(st === 'installed' && d.install.open)) return;
+    const b = document.createElement('button');
+    b.className = 'theme-toggle desk-install'; b.title = 'Put Trading Academy on your desktop as its own app with a widget mode';
+    b.textContent = st === 'installed' ? 'Open app' : 'Install app';
+    b.onclick = () => d.install[st === 'installed' ? 'open' : 'request']().catch(() => {});
+    document.getElementById('syncPill').after(b);
+    return;
+  }
+  DESK.api = d;
+  try {
+    const cur = await d.window.getOptions();
+    if (JSON.stringify(cur.options || {}) !== JSON.stringify(deskOptions())) {
+      const r = await d.window.setOptions(deskOptions());
+      if (r.reloading) return;
+    }
+  } catch (e) {}
+  let place = null; try { place = localStorage.getItem('ta-place'); localStorage.removeItem('ta-place'); } catch (e) {}
+  if (place === 'widget') d.window.place({ anchor: 'top_right', margin: 24, width: 330, height: 520 }).catch(() => {});
+  if (place === 'full') d.window.place({ anchor: 'center', width: 1200, height: 860 }).catch(() => {});
+  if (!DESK.widget) {
+    let nx = null; try { nx = localStorage.getItem('ta-next'); localStorage.removeItem('ta-next'); } catch (e) {}
+    if (nx) go(nx);
+    const b = document.createElement('button');
+    b.className = 'theme-toggle'; b.title = 'Shrink to a small desktop widget'; b.textContent = 'Widget';
+    b.onclick = () => deskSwitch(true, DESK.pin);
+    document.getElementById('syncPill').after(b);
+  }
+  if (DESK.widget) route();
+}
+function viewWidget() {
+  document.body.classList.add('widget');
+  const all = MODULES.reduce((s, m) => s + m.topics.length, 0), done = MODULES.reduce((s, m) => s + m.topics.filter(t => S.done[t.id]).length, 0);
+  const ans = Object.values(S.ans), n = ans.reduce((s, a) => s + a.r + a.w, 0), r = ans.reduce((s, a) => s + a.r, 0);
+  const nx = nextLesson(), tip = PRO_TIPS[Math.floor(Date.now() / 86400000) % PRO_TIPS.length];
+  const ticks = MODULES.map(m => m.topics.map((t, i) => `<i class="${S.done[t.id] ? 'on' : ''}${i === 0 && m.number > 1 ? ' mod' : ''}"></i>`).join('')).join('');
+  const G = Object.values(GLOSSARY);
+  if (!WG_CARD && G.length) WG_CARD = G[Math.floor(Math.random() * G.length)];
+  $app.innerHTML = `<div class="wg-bar">${document.querySelector('.brand svg').outerHTML}<span>Trading Academy</span><span class="sp"></span>
+      <button class="${DESK.pin ? 'on' : ''}" title="Keep the widget above other windows" onclick="deskSwitch(true, ${!DESK.pin})">${DESK.pin ? 'Pinned' : 'Pin'}</button>
+      <button title="Open the full course" onclick="deskSwitch(false, DESK.pin, '#/')">Open</button></div>
+    <div class="wg">
+      <div><strong>${done}</strong> of ${all} lessons finished<div class="ticks">${ticks}</div></div>
+      <div class="kv3"><div><b>${S.streak.count || 0}</b><span>days in a row</span></div><div><b>${n ? pct(r, n) + '%' : '—'}</b><span>quiz accuracy</span></div><div><b>${Object.keys(S.badges || {}).length}</b><span>badges</span></div></div>
+      ${nx ? `<div><span class="hint">Up next, Module ${nx.m.number}</span><a class="next" onclick="deskSwitch(false, DESK.pin, '#/l/${nx.m.number}/${nx.t.id}')">${esc(nx.t.title)} →</a></div>`
+           : `<a class="next" onclick="deskSwitch(false, DESK.pin, '#/drill')">Every lesson done. Run the drill →</a>`}
+      ${WG_CARD ? `<div class="card" onclick="wgFlip()"><div class="hint">Flashcard · tap to ${WG_FLIP ? 'get another' : 'see the answer'}</div><div class="term">${esc(WG_CARD.term)}</div>${WG_FLIP ? `<div class="def">${inline(esc(WG_CARD.def))}</div>` : ''}</div>` : ''}
+      ${tip ? `<div class="sticky"><span class="hand">Note to self</span><p><strong>${inline(esc(tip.title))}.</strong> ${inline(esc(tip.body))}</p></div>` : ''}
+      <div class="hint" id="wgSync"></div>
+    </div>`;
+  const sp = document.getElementById('syncPill'), ws = document.getElementById('wgSync');
+  if (sp && ws) ws.textContent = sp.textContent;
+}
+function wgFlip() {
+  const G = Object.values(GLOSSARY);
+  if (WG_FLIP) { WG_CARD = G[Math.floor(Math.random() * G.length)]; WG_FLIP = false; } else WG_FLIP = true;
+  viewWidget();
+}
+// keep the widget current with what was done on the phone or in the full app
+setInterval(() => { if (DESK.widget && CLOUD.db && !document.hidden) cloudInit(); }, 10 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (DESK.widget && CLOUD.db && !document.hidden) cloudInit(); });
+
+// ============================================================
+// ROUTER
+// ============================================================
+function route() {
+  clearInterval(timerId); if (typeof cdTimer !== 'undefined') { clearInterval(cdTimer); cdTimer = null; if (CD) { CD.replay = false; CD.shown = 0; } }
+  if (DESK.widget && DESK.api) { viewWidget(); return; }
+  document.body.classList.remove('widget');
+  const h = location.hash || '#/';
+  const parts = h.replace(/^#\/?/, '').split('/').filter(Boolean);
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active',
+    b.dataset.r === '#/' + (parts[0] || '') || (b.dataset.r === '#/' && !parts.length)));
+  switch (parts[0]) {
+    case undefined: checkBadges(); viewHome(); break;
+    case 'm': viewModule(parts[1]); break;
+    case 'l': viewLesson(parts[1], parts[2]); break;
+    case 'quiz': routeQuiz(parts.slice(1)); break;
+    case 'drill': viewDrill(); break;
+    case 'exam': viewExam(); break;
+    case 'cards': viewCards(); break;
+    case 'glossary': viewGlossary(); break;
+    case 'calc': viewCalc(); break;
+    case 'chart': viewChartDrill(); break;
+    case 'journal': viewJournal(); break;
+    case 'plan': viewPlan(); break;
+    case 'badges': viewBadges(); break;
+    case 'search': viewSearch(decodeURIComponent(parts.slice(1).join('/'))); break;
+    default: viewHome();
+  }
+  if (parts[0] !== 'l') window.scrollTo(0, 0);
+}
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.r));
+window.addEventListener('hashchange', route);
+route();
+cloudInit();
+deskInit();
+</script>
+<script>window.BETA = {"name": "Trading Academy", "keys": ["trading-academy-v1", "ta-journal", "ta-calc", "ta-cdmode", "ta-theme"], "colors": {"bg": "#0f1520", "text": "#e4e9f1", "muted": "#8a96aa", "accent": "#c98a1c", "border": "#222d3f"}};</script>
+<script src="beta.js"></script>
+</body>
+</html>

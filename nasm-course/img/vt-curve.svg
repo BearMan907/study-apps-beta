@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 165" width="210" height="165">
+  <rect width="210" height="165" fill="#f8fafc" rx="8"/>
+  <text x="105" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">Ventilatory Thresholds</text>
+  <line x1="30" y1="120" x2="195" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="30" y1="22" x2="30" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="112" y="133" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">Exercise Intensity</text>
+  <text x="11" y="72" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b" transform="rotate(-90,11,72)">Heart Rate</text>
+  <rect x="30" y="32" width="65" height="88" fill="#86efac" fill-opacity="0.2"/>
+  <rect x="95" y="32" width="50" height="88" fill="#fbbf24" fill-opacity="0.2"/>
+  <rect x="145" y="32" width="50" height="88" fill="#f87171" fill-opacity="0.2"/>
+  <path d="M30,112 Q60,108 95,96 Q125,82 145,66 Q165,48 195,30" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+  <line x1="95" y1="22" x2="95" y2="120" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="95" y="20" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#f59e0b" font-weight="bold">VT1</text>
+  <line x1="145" y1="22" x2="145" y2="120" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="145" y="20" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#ef4444" font-weight="bold">VT2</text>
+  <text x="62" y="108" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#065f46" font-weight="bold">Zone 1</text>
+  <text x="120" y="108" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#92400e" font-weight="bold">Zone 2</text>
+  <text x="170" y="108" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#991b1b" font-weight="bold">Zone 3</text>
+  <text x="62" y="118" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#065f46">Aerobic Base</text>
+  <text x="120" y="118" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#92400e">Aerobic Eff.</text>
+  <text x="170" y="118" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#991b1b">Anaerobic</text>
+  <text x="105" y="148" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">VT1: talk test limit | VT2: can only gasp</text>
+  <text x="105" y="158" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">ACE cardio phases map to these 3 zones</text>
+</svg>

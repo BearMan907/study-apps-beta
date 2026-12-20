@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185" width="200" height="185">
+  <rect width="200" height="185" fill="#f8fafc" rx="8"/>
+  <text x="100" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">Lower Crossed Syndrome</text>
+  <!-- Side view of torso/pelvis/hips -->
+  <!-- Spine line (curved with lordosis) -->
+  <path d="M100,25 Q95,50 98,75 Q103,95 108,115" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <!-- Pelvis (tilted forward) - simplified as a trapezoid -->
+  <path d="M88,115 L115,115 L118,140 L82,140 Z" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Pelvis tilt arrow -->
+  <text x="100" y="158" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#f59e0b" font-weight="bold">↻ Anterior Pelvic Tilt</text>
+  <!-- Upper legs -->
+  <line x1="87" y1="140" x2="82" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="113" y1="140" x2="118" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Trunk (above pelvis) -->
+  <path d="M80,75 L88,115" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <path d="M120,75 L115,115" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <!-- TIGHT regions (red) -->
+  <!-- Hip flexors (anterior hip) -->
+  <ellipse cx="86" cy="130" rx="10" ry="8" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444" stroke-width="1"/>
+  <text x="3" y="125" font-family="sans-serif" font-size="7" fill="#ef4444" font-weight="bold">TIGHT</text>
+  <text x="3" y="134" font-family="sans-serif" font-size="6.5" fill="#ef4444">Hip Flexors</text>
+  <text x="3" y="142" font-family="sans-serif" font-size="6.5" fill="#ef4444">(Iliopsoas)</text>
+  <line x1="76" y1="130" x2="38" y2="132" stroke="#ef4444" stroke-width="0.8"/>
+  <!-- Lumbar erectors (posterior spine) -->
+  <ellipse cx="108" cy="90" rx="10" ry="12" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444" stroke-width="1"/>
+  <text x="128" y="82" font-family="sans-serif" font-size="7" fill="#ef4444" font-weight="bold">TIGHT</text>
+  <text x="128" y="91" font-family="sans-serif" font-size="6.5" fill="#ef4444">Lumbar</text>
+  <text x="128" y="99" font-family="sans-serif" font-size="6.5" fill="#ef4444">Erectors</text>
+  <line x1="118" y1="90" x2="126" y2="88" stroke="#ef4444" stroke-width="0.8"/>
+  <!-- WEAK regions (blue) -->
+  <!-- Glutes (posterior hip) -->
+  <ellipse cx="113" cy="133" rx="10" ry="8" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1"/>
+  <text x="130" y="125" font-family="sans-serif" font-size="7" fill="#2563eb" font-weight="bold">WEAK</text>
+  <text x="130" y="134" font-family="sans-serif" font-size="6.5" fill="#2563eb">Glutes</text>
+  <line x1="123" y1="133" x2="128" y2="130" stroke="#2563eb" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <!-- Abdominals (anterior trunk) -->
+  <ellipse cx="88" cy="95" rx="10" ry="14" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1"/>
+  <text x="3" y="86" font-family="sans-serif" font-size="7" fill="#2563eb" font-weight="bold">WEAK</text>
+  <text x="3" y="95" font-family="sans-serif" font-size="6.5" fill="#2563eb">Abs /</text>
+  <text x="3" y="103" font-family="sans-serif" font-size="6.5" fill="#2563eb">Core</text>
+  <line x1="78" y1="95" x2="38" y2="93" stroke="#2563eb" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <!-- X diagonals -->
+  <line x1="86" y1="125" x2="108" y2="95" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.5"/>
+  <line x1="88" y1="100" x2="113" y2="130" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.5"/>
+  <!-- Label -->
+  <text x="100" y="175" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#64748b">→ Anterior pelvic tilt, lower back pain</text>
+</svg>

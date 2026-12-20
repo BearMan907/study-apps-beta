@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <rect width="200" height="180" fill="#f8fafc" rx="8"/>
+  <text x="100" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">Upper Crossed Syndrome</text>
+  <!-- Simple side-view body outline -->
+  <!-- Head -->
+  <circle cx="100" cy="38" r="14" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Neck -->
+  <line x1="100" y1="52" x2="100" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Forward head posture (head shifted forward) -->
+  <!-- Shoulder/torso -->
+  <path d="M 75,65 Q 68,80 70,130" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <path d="M 125,65 Q 132,80 130,130" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <line x1="70" y1="130" x2="130" y2="130" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Rounded upper back curve (kyphosis) -->
+  <path d="M100,65 Q85,75 82,100 Q80,115 85,130" stroke="#64748b" stroke-width="2" fill="none" stroke-dasharray="3,2"/>
+  <!-- TIGHT (overactive) - red: upper traps, pec minor, SCM -->
+  <!-- Upper traps region (posterior upper) -->
+  <ellipse cx="118" cy="78" rx="12" ry="7" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444" stroke-width="1"/>
+  <text x="147" y="76" font-family="sans-serif" font-size="7" fill="#ef4444" font-weight="bold">TIGHT</text>
+  <text x="147" y="85" font-family="sans-serif" font-size="6.5" fill="#ef4444">Upper Traps</text>
+  <text x="147" y="93" font-family="sans-serif" font-size="6.5" fill="#ef4444">Levator Scap.</text>
+  <line x1="130" y1="78" x2="145" y2="81" stroke="#ef4444" stroke-width="0.8"/>
+  <!-- Pec region (anterior chest) -->
+  <ellipse cx="88" cy="90" rx="10" ry="7" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444" stroke-width="1"/>
+  <text x="12" y="90" font-family="sans-serif" font-size="7" fill="#ef4444" font-weight="bold">TIGHT</text>
+  <text x="5" y="99" font-family="sans-serif" font-size="6.5" fill="#ef4444">Pec Minor</text>
+  <text x="12" y="107" font-family="sans-serif" font-size="6.5" fill="#ef4444">SCM</text>
+  <line x1="78" y1="90" x2="48" y2="96" stroke="#ef4444" stroke-width="0.8"/>
+  <!-- WEAK (underactive) - blue: deep neck flexors, lower traps, serratus -->
+  <!-- Deep neck flexor region (anterior neck) -->
+  <ellipse cx="100" cy="60" rx="8" ry="5" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1"/>
+  <text x="147" y="110" font-family="sans-serif" font-size="7" fill="#2563eb" font-weight="bold">WEAK</text>
+  <text x="147" y="119" font-family="sans-serif" font-size="6.5" fill="#2563eb">Deep Neck</text>
+  <text x="147" y="127" font-family="sans-serif" font-size="6.5" fill="#2563eb">Flexors</text>
+  <text x="147" y="135" font-family="sans-serif" font-size="6.5" fill="#2563eb">Lower Traps</text>
+  <line x1="100" y1="65" x2="145" y2="116" stroke="#2563eb" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <!-- Lower trap/serratus region -->
+  <ellipse cx="102" cy="112" rx="13" ry="7" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1"/>
+  <line x1="115" y1="112" x2="145" y2="127" stroke="#2563eb" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <!-- X cross -->
+  <line x1="87" y1="85" x2="118" y2="76" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.6"/>
+  <line x1="100" y1="60" x2="102" y2="110" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.6"/>
+  <!-- Result: forward head, rounded shoulders -->
+  <text x="100" y="170" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#64748b">→ Forward head, rounded shoulders</text>
+</svg>

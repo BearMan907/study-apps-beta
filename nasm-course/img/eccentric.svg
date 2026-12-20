@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 155" width="200" height="155">
+  <rect width="200" height="155" fill="#f8fafc" rx="8"/>
+  <text x="100" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#f59e0b">Eccentric Contraction</text>
+  <text x="100" y="26" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">Muscle lengthens while producing force</text>
+  <!-- LEFT: arm curled (starting position) -->
+  <text x="45" y="42" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">Start</text>
+  <!-- Upper arm -->
+  <rect x="40" y="44" width="10" height="40" rx="4" fill="#94a3b8"/>
+  <!-- Forearm flexed -->
+  <path d="M148,84 L148,115" stroke="#64748b" stroke-width="8" stroke-linecap="round" transform="rotate(-80, 45, 84) translate(-103,0)"/>
+  <!-- Bicep shortened -->
+  <path d="M37,58 Q25,68 30,78 Q32,85 45,84" fill="#f59e0b" fill-opacity="0.6" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="20" y="72" font-family="sans-serif" font-size="6.5" fill="#f59e0b" font-weight="bold">Short</text>
+  <!-- Weight up -->
+  <rect x="55" y="72" width="14" height="8" rx="3" fill="#374151"/>
+  <!-- Arrow showing movement downward -->
+  <path d="M80,58 Q92,68 92,80 Q92,90 100,100" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#ambArr)"/>
+  <defs>
+    <marker id="ambArr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <!-- RIGHT: arm extending (end position) -->
+  <text x="148" y="42" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">End</text>
+  <!-- Upper arm -->
+  <rect x="143" y="44" width="10" height="40" rx="4" fill="#94a3b8"/>
+  <!-- Forearm extended -->
+  <path d="M148,84 L135,118" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+  <!-- Bicep at elongated state -->
+  <path d="M143,54 Q133,70 136,84 Q138,90 148,90" fill="#f59e0b" fill-opacity="0.35" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="122" y="88" font-family="sans-serif" font-size="6.5" fill="#f59e0b">Lengthening</text>
+  <!-- Weight lowering -->
+  <rect x="128" y="116" width="14" height="8" rx="3" fill="#374151"/>
+  <text x="135" y="132" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Load ↓</text>
+  <!-- DOMS note -->
+  <rect x="10" y="133" width="180" height="16" rx="4" fill="#fef3c7"/>
+  <text x="100" y="145" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#92400e" font-weight="bold">Lowering the curl ↓ = eccentric (primary DOMS cause)</text>
+</svg>

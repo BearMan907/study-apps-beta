@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" width="520" height="210">
+  <rect width="520" height="210" fill="#f8fafc" rx="8"/>
+  <text x="260" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">IFT — 4 Cardiorespiratory Training Phases</text>
+
+  <!-- Phase 1 -->
+  <rect x="8" y="22" width="118" height="168" rx="6" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.5"/>
+  <text x="67" y="36" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#065f46">PHASE 1</text>
+  <text x="67" y="47" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#065f46">Aerobic Base</text>
+  <!-- Zone bar: Z1 only -->
+  <rect x="16" y="54" width="102" height="14" rx="4" fill="#10b981" fill-opacity="0.6"/>
+  <text x="67" y="65" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="#fff">Zone 1 ONLY</text>
+  <!-- Details -->
+  <text x="67" y="82" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">No intervals</text>
+  <text x="67" y="94" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">RPE 3–4</text>
+  <text x="67" y="106" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">10–30 min</text>
+  <text x="67" y="118" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">3–5 days/wk</text>
+  <line x1="16" y1="126" x2="118" y2="126" stroke="#d1fae5" stroke-width="1"/>
+  <text x="67" y="137" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#065f46" font-weight="bold">Client: sedentary,</text>
+  <text x="67" y="147" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#065f46">deconditioned</text>
+  <text x="67" y="162" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Focus: adherence</text>
+  <text x="67" y="173" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">&amp; enjoyment</text>
+  <text x="67" y="184" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#10b981">Talk freely ✓</text>
+
+  <!-- Phase 2 -->
+  <rect x="134" y="22" width="118" height="168" rx="6" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="193" y="36" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#1d4ed8">PHASE 2</text>
+  <text x="193" y="47" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1d4ed8">Aerobic Efficiency</text>
+  <!-- Zone bar: Z1 base + Z2 intervals -->
+  <rect x="142" y="54" width="72" height="14" rx="0" fill="#10b981" fill-opacity="0.6" rx="4"/>
+  <rect x="214" y="54" width="30" height="14" rx="0" fill="#f59e0b" fill-opacity="0.8"/>
+  <rect x="142" y="54" width="102" height="14" rx="4" fill="none" stroke="#3b82f6" stroke-width="0.8"/>
+  <text x="178" y="65" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#1e293b">Z1 base + Z2 intervals</text>
+  <!-- Details -->
+  <text x="193" y="82" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">W:R 1:3 → 1:1</text>
+  <text x="193" y="94" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">RPE 4–6 (Z2)</text>
+  <text x="193" y="106" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">20–60 min</text>
+  <text x="193" y="118" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">3–5+ days/wk</text>
+  <line x1="142" y1="126" x2="244" y2="126" stroke="#dbeafe" stroke-width="1"/>
+  <text x="193" y="137" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#1d4ed8" font-weight="bold">Client: completed</text>
+  <text x="193" y="147" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#1d4ed8">Phase 1, wants more</text>
+  <text x="193" y="162" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Introduce intervals</text>
+  <text x="193" y="173" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">at VT1</text>
+  <text x="193" y="184" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#f59e0b">Talking challenged 😤</text>
+
+  <!-- Phase 3 -->
+  <rect x="260" y="22" width="118" height="168" rx="6" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="319" y="36" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#b45309">PHASE 3</text>
+  <text x="319" y="47" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#b45309">Anaerobic Endurance</text>
+  <!-- Zone bar: Z1 + Z2 + Z3 -->
+  <rect x="268" y="54" width="50" height="14" rx="0" fill="#10b981" fill-opacity="0.6" rx="4"/>
+  <rect x="318" y="54" width="28" height="14" rx="0" fill="#f59e0b" fill-opacity="0.7"/>
+  <rect x="346" y="54" width="24" height="14" rx="0" fill="#ef4444" fill-opacity="0.7"/>
+  <rect x="268" y="54" width="102" height="14" rx="4" fill="none" stroke="#f59e0b" stroke-width="0.8"/>
+  <text x="319" y="65" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#1e293b">Z1 base + Z3 intervals</text>
+  <!-- Details -->
+  <text x="319" y="82" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">W:R 1:3 → 1:1</text>
+  <text x="319" y="94" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">RPE 7–9 (Z3)</text>
+  <text x="319" y="106" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">20–60 min</text>
+  <text x="319" y="118" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">3–5 days/wk</text>
+  <line x1="268" y1="126" x2="370" y2="126" stroke="#fef3c7" stroke-width="1"/>
+  <text x="319" y="137" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#b45309" font-weight="bold">Client: solid aerobic</text>
+  <text x="319" y="147" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#b45309">base, rec. runner</text>
+  <text x="319" y="162" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Intro Zone 3 (above</text>
+  <text x="319" y="173" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">VT2); Z1 recovery</text>
+  <text x="319" y="184" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#ef4444">Cannot speak 🔥</text>
+
+  <!-- Phase 4 -->
+  <rect x="386" y="22" width="126" height="168" rx="6" fill="#ef4444" fill-opacity="0.1" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="449" y="36" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#dc2626">PHASE 4</text>
+  <text x="449" y="47" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#dc2626">Anaerobic Power</text>
+  <!-- Zone bar: mostly Z3 -->
+  <rect x="394" y="54" width="20" height="14" rx="0" fill="#10b981" fill-opacity="0.5" rx="4"/>
+  <rect x="414" y="54" width="90" height="14" rx="0" fill="#ef4444" fill-opacity="0.75"/>
+  <rect x="394" y="54" width="110" height="14" rx="4" fill="none" stroke="#ef4444" stroke-width="0.8"/>
+  <text x="449" y="65" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#fff">Near-max Zone 3</text>
+  <!-- Details -->
+  <text x="449" y="82" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">W:R 1:4 or greater</text>
+  <text x="449" y="94" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">RPE 9–10 (Z3)</text>
+  <text x="449" y="106" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">Short, explosive</text>
+  <text x="449" y="118" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1e293b">work bouts</text>
+  <line x1="394" y1="126" x2="504" y2="126" stroke="#fee2e2" stroke-width="1"/>
+  <text x="449" y="137" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#dc2626" font-weight="bold">Client: athletes,</text>
+  <text x="449" y="147" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#dc2626">competitive goals</text>
+  <text x="449" y="162" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#64748b">Maximal anaerobic</text>
+  <text x="449" y="173" font-family="sans-serif" font-size="6.5" fill="#64748b" text-anchor="middle">power output</text>
+  <text x="449" y="184" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#dc2626" font-weight="bold">⚠ Athletes only</text>
+
+  <!-- Arrows between phases -->
+  <text x="128" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#94a3b8">→</text>
+  <text x="254" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#94a3b8">→</text>
+  <text x="380" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#94a3b8">→</text>
+
+  <!-- Zone legend -->
+  <rect x="8" y="196" width="504" height="11" rx="4" fill="#f1f5f9"/>
+  <rect x="14" y="199" width="8" height="5" rx="1" fill="#10b981" fill-opacity="0.7"/>
+  <text x="24" y="206" font-family="sans-serif" font-size="6.5" fill="#475569">Zone 1 (below VT1)</text>
+  <rect x="130" y="199" width="8" height="5" rx="1" fill="#f59e0b" fill-opacity="0.8"/>
+  <text x="140" y="206" font-family="sans-serif" font-size="6.5" fill="#475569">Zone 2 (VT1→VT2)</text>
+  <rect x="256" y="199" width="8" height="5" rx="1" fill="#ef4444" fill-opacity="0.8"/>
+  <text x="266" y="206" font-family="sans-serif" font-size="6.5" fill="#475569">Zone 3 (above VT2)</text>
+  <text x="400" y="206" font-family="sans-serif" font-size="6.5" fill="#475569">W:R = Work:Recovery ratio</text>
+</svg>

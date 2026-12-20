@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 155" width="210" height="155">
+  <rect width="210" height="155" fill="#f8fafc" rx="8"/>
+  <text x="105" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">ACE IFT Model</text>
+  <!-- Column headers: Phase 1-4 -->
+  <text x="60" y="28" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">Phase 1</text>
+  <text x="100" y="28" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">Phase 2</text>
+  <text x="140" y="28" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">Phase 3</text>
+  <text x="180" y="28" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">Phase 4</text>
+  <!-- Arrow showing progression -->
+  <line x1="42" y1="32" x2="195" y2="32" stroke="#94a3b8" stroke-width="1" marker-end="url(#grayrr)"/>
+  <defs>
+    <marker id="grayrr" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto">
+      <path d="M0,0 L5,2.5 L0,5 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <!-- Row 1: Cardiorespiratory -->
+  <rect x="5" y="37" width="32" height="42" rx="3" fill="#eff6ff"/>
+  <text x="21" y="52" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#1e40af">Cardio-</text>
+  <text x="21" y="61" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#1e40af">resp.</text>
+  <text x="21" y="70" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#1e40af">Training</text>
+  <!-- Cardio cells -->
+  <rect x="39" y="37" width="38" height="42" rx="3" fill="#dbeafe" stroke="white" stroke-width="1"/>
+  <text x="58" y="54" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#1e40af">Aerobic</text>
+  <text x="58" y="63" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#1e40af">Base</text>
+  <rect x="79" y="37" width="38" height="42" rx="3" fill="#bfdbfe" stroke="white" stroke-width="1"/>
+  <text x="98" y="54" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#1e40af">Aerobic</text>
+  <text x="98" y="63" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#1e40af">Efficiency</text>
+  <rect x="119" y="37" width="38" height="42" rx="3" fill="#93c5fd" stroke="white" stroke-width="1"/>
+  <text x="138" y="51" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#1e3a8a">Anaerobic</text>
+  <text x="138" y="60" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#1e3a8a">Endurance</text>
+  <rect x="159" y="37" width="46" height="42" rx="3" fill="#60a5fa" stroke="white" stroke-width="1"/>
+  <text x="182" y="51" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#1e3a8a">Anaerobic</text>
+  <text x="182" y="60" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#1e3a8a">Power</text>
+  <!-- Row 2: Muscular Training -->
+  <rect x="5" y="82" width="32" height="42" rx="3" fill="#f0fdf4"/>
+  <text x="21" y="97" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#14532d">Muscular</text>
+  <text x="21" y="106" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#14532d">Training</text>
+  <!-- Muscular cells -->
+  <rect x="39" y="82" width="38" height="42" rx="3" fill="#dcfce7" stroke="white" stroke-width="1"/>
+  <text x="58" y="97" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#14532d">Stability</text>
+  <text x="58" y="106" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#14532d">&amp; Mobility</text>
+  <rect x="79" y="82" width="38" height="42" rx="3" fill="#bbf7d0" stroke="white" stroke-width="1"/>
+  <text x="98" y="97" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#14532d">Movement</text>
+  <text x="98" y="106" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#14532d">Training</text>
+  <rect x="119" y="82" width="38" height="42" rx="3" fill="#86efac" stroke="white" stroke-width="1"/>
+  <text x="138" y="99" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#14532d">Load</text>
+  <text x="138" y="108" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#14532d">Training</text>
+  <rect x="159" y="82" width="46" height="42" rx="3" fill="#4ade80" stroke="white" stroke-width="1"/>
+  <text x="182" y="99" text-anchor="middle" font-family="sans-serif" font-size="6.5" font-weight="bold" fill="#14532d">Performance</text>
+  <text x="182" y="108" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#14532d">Training</text>
+  <!-- Bottom continuum label -->
+  <text x="105" y="140" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#64748b">Function → Health → Fitness → Performance</text>
+</svg>

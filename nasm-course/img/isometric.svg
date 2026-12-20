@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 155" width="200" height="155">
+  <rect width="200" height="155" fill="#f8fafc" rx="8"/>
+  <text x="100" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10b981">Isometric Contraction</text>
+  <text x="100" y="26" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">Muscle produces force with NO length change</text>
+  <!-- Wall on right side -->
+  <rect x="148" y="38" width="14" height="100" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="162" y="55" font-family="sans-serif" font-size="7" fill="#64748b">W</text>
+  <text x="162" y="63" font-family="sans-serif" font-size="7" fill="#64748b">A</text>
+  <text x="162" y="71" font-family="sans-serif" font-size="7" fill="#64748b">L</text>
+  <text x="162" y="79" font-family="sans-serif" font-size="7" fill="#64748b">L</text>
+  <!-- Upper arm (vertical) -->
+  <rect x="68" y="44" width="10" height="40" rx="4" fill="#94a3b8"/>
+  <!-- Forearm pushing against wall (horizontal) -->
+  <path d="M73,84 L148,84" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+  <!-- Bicep mid-length (held still) -->
+  <path d="M63,58 Q50,70 53,80 Q55,87 73,84" fill="#10b981" fill-opacity="0.5" stroke="#10b981" stroke-width="1.5"/>
+  <!-- Force arrows: push right, wall pushes back left -->
+  <line x1="100" y1="70" x2="142" y2="70" stroke="#2563eb" stroke-width="2" marker-end="url(#blArr)"/>
+  <line x1="115" y1="78" x2="73" y2="78" stroke="#ef4444" stroke-width="2" marker-end="url(#rArr)"/>
+  <defs>
+    <marker id="blArr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="rArr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <text x="122" y="66" font-family="sans-serif" font-size="7" fill="#2563eb">Push →</text>
+  <text x="78" y="90" font-family="sans-serif" font-size="7" fill="#ef4444">← Wall reaction</text>
+  <!-- Length indicator -->
+  <line x1="40" y1="52" x2="40" y2="88" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="36" y1="52" x2="44" y2="52" stroke="#10b981" stroke-width="1"/>
+  <line x1="36" y1="88" x2="44" y2="88" stroke="#10b981" stroke-width="1"/>
+  <text x="27" y="73" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#10b981" transform="rotate(-90,27,73)">Same length</text>
+  <!-- No movement label -->
+  <text x="82" y="105" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">= ZERO movement</text>
+  <!-- Examples -->
+  <rect x="10" y="115" width="180" height="16" rx="4" fill="#d1fae5"/>
+  <text x="100" y="127" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#065f46" font-weight="bold">Plank, wall sit, pushing immovable object</text>
+  <rect x="10" y="134" width="180" height="16" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="100" y="146" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">Used in Phase 1 stability training (ACE IFT)</text>
+</svg>

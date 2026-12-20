@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 170" width="210" height="170">
+  <rect width="210" height="170" fill="#f8fafc" rx="8"/>
+  <text x="105" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">Muscle Fiber Types</text>
+  <!-- Divider -->
+  <line x1="105" y1="20" x2="105" y2="162" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- TYPE I header -->
+  <rect x="8" y="22" width="90" height="18" rx="4" fill="#ef4444" fill-opacity="0.15" stroke="#ef4444" stroke-width="1"/>
+  <text x="53" y="35" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#ef4444">Type I — Slow</text>
+  <!-- TYPE II header -->
+  <rect x="108" y="22" width="95" height="18" rx="4" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb" stroke-width="1"/>
+  <text x="155" y="35" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#2563eb">Type II — Fast</text>
+  <!-- Fiber circles: Type I (small, dark red) -->
+  <circle cx="28" cy="60" r="9" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
+  <circle cx="50" cy="55" r="9" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
+  <circle cx="72" cy="60" r="9" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
+  <circle cx="38" cy="75" r="9" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
+  <circle cx="62" cy="75" r="9" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
+  <!-- Mitochondria dots inside Type I -->
+  <circle cx="25" cy="57" r="1.5" fill="#dc2626" opacity="0.7"/>
+  <circle cx="28" cy="63" r="1.5" fill="#dc2626" opacity="0.7"/>
+  <circle cx="32" cy="58" r="1.5" fill="#dc2626" opacity="0.7"/>
+  <circle cx="47" cy="52" r="1.5" fill="#dc2626" opacity="0.7"/>
+  <circle cx="53" cy="57" r="1.5" fill="#dc2626" opacity="0.7"/>
+  <circle cx="50" cy="58" r="1.5" fill="#dc2626" opacity="0.7"/>
+  <!-- Type II circles (large, pale) -->
+  <circle cx="128" cy="58" r="14" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="160" cy="60" r="14" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="142" cy="77" r="13" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <!-- Few mitochondria in Type II -->
+  <circle cx="125" cy="55" r="1.5" fill="#1d4ed8" opacity="0.5"/>
+  <circle cx="162" cy="57" r="1.5" fill="#1d4ed8" opacity="0.5"/>
+  <!-- Properties table -->
+  <text x="53" y="100" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#64748b" font-weight="bold">Properties</text>
+  <text x="155" y="100" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#64748b" font-weight="bold">Properties</text>
+  <!-- Row: Speed -->
+  <text x="53" y="113" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">🐢 Slow contraction</text>
+  <text x="155" y="113" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">⚡ Fast contraction</text>
+  <!-- Row: Fatigue -->
+  <text x="53" y="125" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">Fatigue resistant</text>
+  <text x="155" y="125" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">Fatigues quickly</text>
+  <!-- Row: Fuel -->
+  <text x="53" y="137" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">Aerobic / fat</text>
+  <text x="155" y="137" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">Anaerobic / glycogen</text>
+  <!-- Row: Use -->
+  <text x="53" y="149" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#ef4444">Endurance</text>
+  <text x="155" y="149" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#2563eb">Power / Strength</text>
+  <!-- Mitochondria legend -->
+  <circle cx="22" cy="162" r="3" fill="#dc2626"/>
+  <text x="27" y="165" font-family="sans-serif" font-size="7" fill="#64748b">= many mitochondria</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 170" width="210" height="170">
+  <rect width="210" height="170" fill="#f8fafc" rx="8"/>
+  <text x="105" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">RPE Scale (Borg 6–20)</text>
+  <!-- Color gradient bar: green → yellow → orange → red, spanning x=20 to x=190 -->
+  <defs>
+    <linearGradient id="rpeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#86efac"/>
+      <stop offset="35%" style="stop-color:#fbbf24"/>
+      <stop offset="65%" style="stop-color:#f97316"/>
+      <stop offset="100%" style="stop-color:#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="22" width="170" height="24" rx="4" fill="url(#rpeGrad)"/>
+  <!-- Scale numbers below bar -->
+  <!-- 6=20, 7=30.7, 8=41.4, 9=52, 10=62.9, 11=73.6, 12=84.3, 13=95, 14=105.7, 15=116.4, 16=127.1, 17=137.9, 18=148.6, 19=159.3, 20=170 -->
+  <!-- Each unit = 170/14 = 12.14 px, starts at x=20 -->
+  <text x="20" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">6</text>
+  <text x="32" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">7</text>
+  <text x="44" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">8</text>
+  <text x="56" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">9</text>
+  <text x="68" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">10</text>
+  <text x="80" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">11</text>
+  <text x="92" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">12</text>
+  <text x="104" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">13</text>
+  <text x="116" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">14</text>
+  <text x="128" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">15</text>
+  <text x="140" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">16</text>
+  <text x="152" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">17</text>
+  <text x="164" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">18</text>
+  <text x="176" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">19</text>
+  <text x="190" y="60" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#1e293b">20</text>
+  <!-- Tick marks -->
+  <line x1="20" y1="46" x2="20" y2="52" stroke="#1e293b" stroke-width="1"/>
+  <line x1="56" y1="46" x2="56" y2="52" stroke="#1e293b" stroke-width="1"/>
+  <line x1="80" y1="46" x2="80" y2="52" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="104" y1="46" x2="104" y2="52" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="128" y1="46" x2="128" y2="52" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="152" y1="46" x2="152" y2="52" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="190" y1="46" x2="190" y2="52" stroke="#1e293b" stroke-width="1"/>
+  <!-- Zone labels with rows -->
+  <!-- Row of zone boxes -->
+  <!-- Very Light: 6-9 (x=20 to 62) -->
+  <rect x="20" y="68" width="42" height="18" rx="3" fill="#86efac" fill-opacity="0.4" stroke="#10b981" stroke-width="1"/>
+  <text x="41" y="81" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#065f46" font-weight="bold">Very Light</text>
+  <!-- Light: 10-11 (x=62 to 86) -->
+  <rect x="62" y="68" width="24" height="18" rx="3" fill="#fde68a" fill-opacity="0.5" stroke="#f59e0b" stroke-width="1"/>
+  <text x="74" y="81" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#78350f">Light</text>
+  <!-- Moderate: 12-13 -->
+  <rect x="86" y="68" width="24" height="18" rx="3" fill="#fbbf24" fill-opacity="0.4" stroke="#f59e0b" stroke-width="1"/>
+  <text x="98" y="81" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#78350f">Mod.</text>
+  <!-- Hard: 14-16 -->
+  <rect x="110" y="68" width="36" height="18" rx="3" fill="#fb923c" fill-opacity="0.4" stroke="#ea580c" stroke-width="1"/>
+  <text x="128" y="81" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#7c2d12" font-weight="bold">Hard</text>
+  <!-- Very Hard: 17-18 -->
+  <rect x="146" y="68" width="24" height="18" rx="3" fill="#f87171" fill-opacity="0.4" stroke="#ef4444" stroke-width="1"/>
+  <text x="158" y="81" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#7f1d1d">V. Hard</text>
+  <!-- Max: 19-20 -->
+  <rect x="170" y="68" width="20" height="18" rx="3" fill="#ef4444" fill-opacity="0.5" stroke="#dc2626" stroke-width="1"/>
+  <text x="180" y="81" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#7f1d1d">Max</text>
+  <!-- VT1 and VT2 markers -->
+  <line x1="80" y1="20" x2="80" y2="95" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="80" y="108" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#2563eb" font-weight="bold">VT1</text>
+  <text x="80" y="118" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#2563eb">~12</text>
+  <line x1="152" y1="20" x2="152" y2="95" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="152" y="108" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#ef4444" font-weight="bold">VT2</text>
+  <text x="152" y="118" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#ef4444">~17</text>
+  <!-- Note about VT -->
+  <text x="105" y="135" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">VT1 ≈ Talk Test limit | VT2 ≈ can't speak</text>
+  <!-- Multiply note -->
+  <text x="105" y="148" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">Approx. HR = RPE × 10</text>
+  <text x="105" y="162" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">(e.g. RPE 15 ≈ HR 150 bpm)</text>
+</svg>

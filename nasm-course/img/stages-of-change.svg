@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" width="200" height="190">
+  <rect width="200" height="190" fill="#f8fafc" rx="8"/>
+  <text x="100" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b">Stages of Change (TTM)</text>
+  <!-- Pie wedges: center (100,102), r=72 -->
+  <!-- Slice 1: Pre-contemplation  -90° to -18° -->
+  <path d="M100,102 L100,30 A72,72 0 0,1 168.5,79.7 Z" fill="#94a3b8"/>
+  <!-- Slice 2: Contemplation  -18° to 54° -->
+  <path d="M100,102 L168.5,79.7 A72,72 0 0,1 142.4,160.3 Z" fill="#f59e0b"/>
+  <!-- Slice 3: Preparation  54° to 126° -->
+  <path d="M100,102 L142.4,160.3 A72,72 0 0,1 57.6,160.3 Z" fill="#3b82f6"/>
+  <!-- Slice 4: Action  126° to 198° -->
+  <path d="M100,102 L57.6,160.3 A72,72 0 0,1 31.5,79.7 Z" fill="#10b981"/>
+  <!-- Slice 5: Maintenance  198° to 270° -->
+  <path d="M100,102 L31.5,79.7 A72,72 0 0,1 100,30 Z" fill="#8b5cf6"/>
+  <!-- White dividers + inner ring -->
+  <circle cx="100" cy="102" r="72" fill="none" stroke="white" stroke-width="2"/>
+  <circle cx="100" cy="102" r="32" fill="#f8fafc"/>
+  <text x="100" y="98" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#1e293b">Change</text>
+  <text x="100" y="109" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#1e293b">is Possible</text>
+  <!-- Labels: midpoint of each slice at r=52 -->
+  <!-- Slice 1 mid at -54°: (130.5, 59.5) -->
+  <text x="131" y="56" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">Pre-</text>
+  <text x="131" y="65" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">Contemp.</text>
+  <!-- Slice 2 mid at 18°: (149.4, 118) -->
+  <text x="152" y="113" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">Contem-</text>
+  <text x="152" y="122" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">plation</text>
+  <!-- Slice 3 mid at 90°: (100, 154) -->
+  <text x="100" y="157" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">Preparation</text>
+  <!-- Slice 4 mid at 162°: (50.5, 118) -->
+  <text x="47" y="118" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">Action</text>
+  <!-- Slice 5 mid at 234°: (69.5, 59.5) -->
+  <text x="67" y="59" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">Mainte-</text>
+  <text x="67" y="68" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="white">nance</text>
+  <!-- Relapse arrow around outside -->
+  <path d="M 148,168 Q 180,130 170,82" stroke="#ef4444" stroke-width="1.5" fill="none" stroke-dasharray="4,2" marker-end="url(#redarr)"/>
+  <defs>
+    <marker id="redarr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <text x="188" y="128" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#ef4444" transform="rotate(80,188,128)">Relapse</text>
+</svg>
